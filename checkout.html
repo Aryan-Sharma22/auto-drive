@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Review your AutoDrive demo purchase details.">
+    <title>AutoDrive | Checkout</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/favorite-cars.css">
+    <link rel="stylesheet" href="css/cart.css">
+    <link rel="stylesheet" href="css/checkout.css">
+    <script src="js/theme.js" defer></script>
+</head>
+<body>
+    <input type="checkbox" id="theme-toggle" class="theme-checkbox" aria-label="Toggle light and dark color themes">
+    <header class="navbar" id="navbar">
+        <nav class="nav-container" aria-label="Main Navigation">
+            <a href="home.html" class="logo" aria-label="AutoDrive Home">Auto<span>Drive</span></a>
+            <input type="checkbox" id="menu-toggle" class="nav-checkbox" aria-label="Toggle mobile menu drawer">
+            <ul class="nav-menu">
+                <li><a href="home.html">Home</a></li>
+                <li><a href="home.html#about">About</a></li>
+                <li><a href="cars.html">Collection</a></li>
+                <li><a href="rent.html">Rent</a></li>
+                <li><a href="purchase.html">Purchase</a></li>
+                <li><a href="test-drive.html">Test Drive</a></li>
+            </ul>
+            <div class="nav-controls">
+                <a class="navbar-cart-link" href="cart.html" aria-label="Shopping cart">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                    </svg>
+                    <span class="cart-count" data-cart-count hidden>0</span>
+                </a>
+                <div class="nav-auth">
+                    <a href="login.html" class="btn-auth-link" id="nav-login">Login</a>
+                    <a href="signup.html" class="btn-auth-cta" id="nav-signup">Sign Up</a>
+                    <div id="nav-account" hidden>
+                        <button id="account-btn" type="button" aria-label="Open account menu" aria-expanded="false">
+                            <span id="account-initial">U</span>
+                        </button>
+                        <div id="account-dropdown" hidden>
+                            <p id="account-name"></p>
+                            <a href="profile.html">View Profile</a>
+                            <a href="profile.html#change-profile">Change Profile</a>
+                            <a href="favorite-cars.html">Favorite Cars</a>
+                            <button id="logout-btn" type="button">Logout</button>
+                        </div>
+                    </div>
+                </div>
+                <label for="theme-toggle" class="theme-toggle-label" title="Switch Theme">
+                    <span class="toggle-pill"><span class="icon">🌙</span><span class="icon">☀️</span><span class="thumb"></span></span>
+                </label>
+                <label for="menu-toggle" class="nav-toggle-label" aria-label="Open Menu"><span></span><span></span><span></span></label>
+            </div>
+        </nav>
+    </header>
+    <main class="checkout-page-main">
+        <section class="checkout-page-header section-dark-band">
+            <div class="container">
+                <span class="section-kicker">Demo Purchase</span>
+                <h1>Review & Confirm</h1>
+                <p>Confirm your selected vehicles and contact details. No payment is collected or processed.</p>
+            </div>
+        </section>
+        <section id="checkout-page-content" class="checkout-page-content">
+            <div class="container">
+                <div id="checkout-error" class="checkout-error" role="alert" hidden></div>
+                <div id="checkout-empty" class="cart-empty" role="status" aria-live="polite" hidden>
+                    <h2 id="checkout-empty-title">Your cart is empty</h2>
+                    <p id="checkout-empty-message">Add a vehicle before continuing to checkout.</p>
+                    <a id="checkout-empty-link" href="cars.html" class="btn btn-primary">Browse Cars</a>
+                </div>
+                <div class="checkout-layout">
+                    <form id="checkout-form" class="checkout-form-card" novalidate>
+                        <h2>Customer Details</h2>
+                        <p class="checkout-demo-note">Review or edit details for this demo order. These edits will not change your saved profile.</p>
+                        <div class="form-group">
+                            <label for="checkout-name">Full name *</label>
+                            <input id="checkout-name" name="name" class="form-control" autocomplete="name" required maxlength="120">
+                        </div>
+                        <div class="form-group">
+                            <label for="checkout-email">Email address *</label>
+                            <input id="checkout-email" name="email" type="email" class="form-control" autocomplete="email" required maxlength="254">
+                        </div>
+                        <div class="form-group">
+                            <label for="checkout-phone">Phone number *</label>
+                            <input id="checkout-phone" name="phone" type="tel" class="form-control" autocomplete="tel" required maxlength="40">
+                        </div>
+                        <div class="form-group">
+                            <label for="checkout-address">Contact / billing address *</label>
+                            <textarea id="checkout-address" name="address" class="form-control" autocomplete="street-address" required maxlength="300" rows="3"></textarea>
+                        </div>
+                        <p class="checkout-demo-note">Demo only: no card details, banking information, or real payment are requested or processed.</p>
+                        <div class="checkout-form-actions">
+                            <button id="place-order" type="submit" class="btn btn-primary">Place Demo Order</button>
+                            <a href="cart.html" class="btn btn-outline">Return to Cart</a>
+                        </div>
+                    </form>
+                    <aside class="checkout-summary-card" aria-label="Order review">
+                        <h2>Order Review</h2>
+                        <div id="checkout-items" class="checkout-order-items"></div>
+                        <div class="cart-summary-row"><span>Subtotal</span><strong id="checkout-subtotal">$0</strong></div>
+                        <div class="cart-summary-row cart-summary-total"><span>Total</span><strong id="checkout-total">$0</strong></div>
+                        <p class="checkout-demo-note">No additional fees or taxes are applied.</p>
+                    </aside>
+                </div>
+            </div>
+        </section>
+        <section id="checkout-confirmation" class="checkout-page-content" hidden>
+            <div class="container">
+                <div class="checkout-message checkout-confirmation" role="status" aria-live="polite">
+                    <span class="section-kicker">Demo Confirmation</span>
+                    <h2>Your demo order is recorded</h2>
+                    <p id="confirmation-reference" class="order-reference"></p>
+                    <p id="confirmation-message"></p>
+                    <div id="confirmation-items" class="order-confirmed-items"></div>
+                    <p id="confirmation-total"></p>
+                    <p class="checkout-demo-note">No payment was processed and no real dealership order was submitted. This frontend demonstration is stored only in this browser.</p>
+                    <div class="checkout-confirmation-actions">
+                        <a href="cars.html" class="btn btn-primary">Continue Shopping</a>
+                        <a href="home.html" class="btn btn-outline">Return Home</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer class="footer"><div class="container"><div class="footer-bottom"><p>&copy; 2026 AutoDrive Luxury Automotive. All rights reserved.</p><div class="footer-bottom-links"><a href="cart.html">Shopping Cart</a><a href="home.html">Back to Home &uarr;</a></div></div></div></footer>
+    <script src="js/navbar-account.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/checkout.js"></script>
+</body>
+</html>

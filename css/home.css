@@ -1,0 +1,2158 @@
+/* ==========================================================================
+   AutoDrive Luxury Automotive Showroom
+   Page-Specific Styles - home.css
+   Pure HTML5 & CSS3
+   ========================================================================== */
+
+
+/* ==========================================================================
+   1. CINEMATIC HOME HERO
+   ========================================================================== */
+
+.hero {
+    position: relative;
+    min-height: 100vh;
+
+    display: flex;
+    align-items: center;
+
+    padding: 8rem 0 4.5rem;
+
+    overflow: hidden;
+    isolation: isolate;
+
+    background: #050608;
+}
+
+
+/* --------------------------------------------------------------------------
+   HERO BACKGROUND IMAGE
+   -------------------------------------------------------------------------- */
+
+.hero-media {
+    position: absolute;
+    inset: 0;
+
+    z-index: -3;
+
+    overflow: hidden;
+
+    background: #050608;
+}
+
+.hero-media img {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+
+    /*
+       Desktop:
+       Keep the car toward the right side so the left side
+       remains available for the hero text.
+    */
+    object-position: center center;
+
+    opacity: 1;
+
+    filter:
+        brightness(0.72)
+        contrast(1.08)
+        saturate(0.95);
+
+    transform: scale(1.02);
+}
+
+
+/* --------------------------------------------------------------------------
+   CINEMATIC OVERLAY
+   -------------------------------------------------------------------------- */
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+
+    z-index: -2;
+
+    pointer-events: none;
+
+    background:
+
+        /*
+           Main horizontal gradient.
+           Very dark on left for text readability.
+        */
+        linear-gradient(
+            90deg,
+            rgba(3, 5, 8, 0.97) 0%,
+            rgba(3, 5, 8, 0.90) 20%,
+            rgba(3, 5, 8, 0.67) 42%,
+            rgba(3, 5, 8, 0.25) 70%,
+            rgba(3, 5, 8, 0.18) 100%
+        ),
+
+        /*
+           Bottom fade.
+        */
+        linear-gradient(
+            0deg,
+            rgba(3, 5, 8, 0.90) 0%,
+            rgba(3, 5, 8, 0.35) 35%,
+            transparent 70%
+        );
+
+    transition:
+        background 0.4s ease;
+}
+
+
+/* --------------------------------------------------------------------------
+   HERO CONTENT
+   -------------------------------------------------------------------------- */
+
+.hero-content {
+    position: relative;
+
+    z-index: 2;
+
+    max-width: 680px;
+}
+
+
+/* --------------------------------------------------------------------------
+   HERO KICKER
+   -------------------------------------------------------------------------- */
+
+.hero-kicker {
+    display: inline-block;
+
+    margin-bottom: 1.35rem;
+
+    font-family: var(--font-heading);
+
+    font-size: 0.82rem;
+
+    font-weight: 700;
+
+    letter-spacing: 0.08em;
+
+    line-height: 1.4;
+
+    text-transform: uppercase;
+
+    color: #f8fafc;
+}
+
+.hero-kicker span {
+    color: #e11d48;
+}
+
+
+/* --------------------------------------------------------------------------
+   HERO TITLE
+   -------------------------------------------------------------------------- */
+
+.hero-title {
+    margin: 0 0 1.35rem;
+
+    font-family: var(--font-heading);
+
+    font-size:
+        clamp(
+            3.8rem,
+            7vw,
+            6.5rem
+        );
+
+    font-weight: 900;
+
+    line-height: 0.96;
+
+    letter-spacing: -0.045em;
+
+    text-transform: none;
+
+    color: #ffffff;
+
+    text-shadow:
+        0 4px 30px rgba(0, 0, 0, 0.45);
+}
+
+
+/* Red Drive */
+
+.hero-title .title-accent {
+    display: inline;
+
+    color: #e11d48;
+
+    text-shadow:
+        0 0 30px rgba(225, 29, 72, 0.20);
+}
+
+
+/* --------------------------------------------------------------------------
+   DECORATIVE RED LINE
+   -------------------------------------------------------------------------- */
+
+.hero-line {
+    width: 42px;
+    height: 3px;
+
+    margin-top: 1.9rem;
+    margin-bottom: 1.9rem;
+
+    background: #e11d48;
+
+    box-shadow:
+        0 0 15px rgba(225, 29, 72, 0.45);
+}
+
+
+/* --------------------------------------------------------------------------
+   HERO DESCRIPTION
+   -------------------------------------------------------------------------- */
+
+.hero-desc {
+    max-width: 560px;
+
+    margin: 0 0 2rem;
+
+    font-family: var(--font-body);
+
+    font-size: 1.05rem;
+
+    font-weight: 400;
+
+    line-height: 1.7;
+
+    color: rgba(248, 250, 252, 0.76);
+}
+
+
+/* --------------------------------------------------------------------------
+   HERO ACTIONS
+   -------------------------------------------------------------------------- */
+
+.hero-actions {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    align-items: center;
+
+    gap: 0.9rem;
+
+    margin: 0;
+}
+
+
+/* --------------------------------------------------------------------------
+   HERO BUTTONS
+   -------------------------------------------------------------------------- */
+
+.hero-btn {
+    min-width: 205px;
+
+    min-height: 56px;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 0.7rem;
+
+    padding:
+        0.85rem
+        1.35rem;
+
+    font-family: var(--font-heading);
+
+    font-size: 0.95rem;
+
+    font-weight: 700;
+
+    text-decoration: none;
+
+    border-radius: 4px;
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        background 0.3s ease,
+        border-color 0.3s ease,
+        color 0.3s ease;
+}
+
+
+/* Arrow */
+
+.hero-btn span {
+    font-size: 1.25rem;
+
+    line-height: 1;
+
+    transition:
+        transform 0.3s ease;
+}
+
+
+/* Hover */
+
+.hero-btn:hover {
+    transform: translateY(-3px);
+}
+
+.hero-btn:hover span {
+    transform: translateX(5px);
+}
+
+
+/* --------------------------------------------------------------------------
+   PRIMARY HERO BUTTON
+   -------------------------------------------------------------------------- */
+
+.hero-actions .btn-primary {
+    background: #e11d48;
+
+    border: 1px solid #e11d48;
+
+    color: #ffffff;
+
+    box-shadow:
+        0 10px 30px rgba(225, 29, 72, 0.25);
+}
+
+.hero-actions .btn-primary:hover {
+    background: #be123c;
+
+    border-color: #be123c;
+
+    box-shadow:
+        0 15px 35px rgba(225, 29, 72, 0.38);
+}
+
+
+/* --------------------------------------------------------------------------
+   SECONDARY / GLASS BUTTON
+   -------------------------------------------------------------------------- */
+
+.hero-actions .btn-glass {
+    background:
+        rgba(10, 13, 20, 0.28);
+
+    border:
+        1px solid rgba(255, 255, 255, 0.38);
+
+    color: #ffffff;
+
+    backdrop-filter:
+        blur(10px);
+
+    -webkit-backdrop-filter:
+        blur(10px);
+}
+
+.hero-actions .btn-glass:hover {
+    background:
+        rgba(255, 255, 255, 0.08);
+
+    border-color:
+        rgba(255, 255, 255, 0.85);
+}
+
+
+/* --------------------------------------------------------------------------
+   HIDE OLD HERO COMPONENTS
+   -------------------------------------------------------------------------- */
+
+.hero .hero-badge,
+.hero .hero-tagline,
+.hero .hero-highlights {
+    display: none;
+}
+
+
+/* ==========================================================================
+   2. BRAND STRIP
+   ========================================================================== */
+
+.brand-strip {
+    padding: 2.2rem 0;
+
+    background: var(--bg-alt);
+
+    border-top:
+        1px solid var(--border);
+
+    border-bottom:
+        1px solid var(--border);
+}
+
+
+.brand-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            auto-fit,
+            minmax(140px, 1fr)
+        );
+
+    gap: 1.5rem;
+
+    align-items: center;
+
+    text-align: center;
+}
+
+
+.brand-item {
+    font-family: var(--font-heading);
+
+    font-size: 1.1rem;
+
+    font-weight: 900;
+
+    letter-spacing: 0.18em;
+
+    text-transform: uppercase;
+
+    color: var(--text-subtle);
+
+    padding:
+        0.75rem
+        1rem;
+
+    border:
+        1px solid var(--border);
+
+    border-radius:
+        var(--radius-sm);
+
+    background:
+        var(--card);
+
+    transition:
+        var(--transition);
+}
+
+
+.brand-item:hover {
+    color: var(--primary);
+
+    border-color:
+        var(--primary);
+
+    transform:
+        translateY(-3px);
+
+    box-shadow:
+        var(--shadow-sm);
+}
+
+
+/* ==========================================================================
+   3. STATISTICS SECTION
+   ========================================================================== */
+
+.stats-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            auto-fit,
+            minmax(220px, 1fr)
+        );
+
+    gap: 1.5rem;
+}
+
+
+.stat-card {
+    position: relative;
+
+    overflow: hidden;
+
+    padding:
+        2.2rem
+        1.8rem;
+
+    text-align: center;
+
+    background:
+        var(--card);
+
+    border:
+        1px solid var(--border);
+
+    border-radius:
+        var(--radius);
+
+    box-shadow:
+        var(--shadow-sm);
+
+    transition:
+        var(--transition);
+}
+
+
+.stat-card::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 3px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            var(--primary),
+            transparent
+        );
+
+    opacity: 0;
+
+    transition:
+        var(--transition);
+}
+
+
+.stat-card:hover {
+    border-color:
+        var(--border-hover);
+
+    transform:
+        translateY(-4px);
+
+    box-shadow:
+        var(--shadow-md);
+}
+
+
+.stat-card:hover::before {
+    opacity: 1;
+}
+
+
+.stat-number {
+    display: block;
+
+    margin-bottom:
+        0.6rem;
+
+    font-family:
+        var(--font-heading);
+
+    font-size:
+        2.8rem;
+
+    font-weight:
+        900;
+
+    line-height:
+        1;
+
+    color:
+        var(--primary);
+}
+
+
+.stat-label {
+    font-family:
+        var(--font-heading);
+
+    font-size:
+        0.95rem;
+
+    font-weight:
+        700;
+
+    color:
+        var(--text);
+
+    text-transform:
+        uppercase;
+
+    letter-spacing:
+        0.05em;
+}
+
+
+.stat-subtext {
+    margin-top:
+        0.35rem;
+
+    font-size:
+        0.82rem;
+
+    color:
+        var(--text-muted);
+}
+
+
+/* ==========================================================================
+   4. SHOWROOM GALLERY
+   ========================================================================== */
+
+.gallery-slider-wrap {
+    position: relative;
+
+    margin-top:
+        2rem;
+}
+
+
+.gallery-slider {
+    display: flex;
+
+    gap:
+        1.5rem;
+
+    overflow-x:
+        auto;
+
+    scroll-snap-type:
+        x mandatory;
+
+    scroll-behavior:
+        smooth;
+
+    padding-bottom:
+        1.5rem;
+
+    -webkit-overflow-scrolling:
+        touch;
+}
+
+
+.gallery-slider::-webkit-scrollbar {
+    height:
+        6px;
+}
+
+
+.gallery-slider::-webkit-scrollbar-track {
+    background:
+        var(--bg-surface);
+
+    border-radius:
+        var(--radius-full);
+}
+
+
+.gallery-slider::-webkit-scrollbar-thumb {
+    background:
+        var(--primary);
+
+    border-radius:
+        var(--radius-full);
+}
+
+
+.gallery-slide {
+    flex:
+        0 0 380px;
+
+    scroll-snap-align:
+        start;
+
+    overflow:
+        hidden;
+
+    background:
+        var(--card);
+
+    border:
+        1px solid var(--border);
+
+    border-radius:
+        var(--radius);
+
+    box-shadow:
+        var(--shadow-sm);
+
+    transition:
+        var(--transition);
+}
+
+
+.gallery-slide:hover {
+    transform:
+        translateY(-6px);
+
+    border-color:
+        var(--border-hover);
+
+    box-shadow:
+        var(--shadow-md);
+}
+
+
+.gallery-slide-img {
+    aspect-ratio:
+        16 / 10;
+
+    overflow:
+        hidden;
+}
+
+
+.gallery-slide-img img {
+    width:
+        100%;
+
+    height:
+        100%;
+
+    object-fit:
+        cover;
+
+    transition:
+        transform 0.5s ease;
+}
+
+
+.gallery-slide:hover
+.gallery-slide-img img {
+    transform:
+        scale(1.08);
+}
+
+
+.gallery-slide-caption {
+    padding:
+        1.25rem
+        1.5rem;
+}
+
+
+.gallery-slide-caption h4 {
+    margin-bottom:
+        0.3rem;
+
+    font-family:
+        var(--font-heading);
+
+    font-size:
+        1.1rem;
+
+    font-weight:
+        800;
+
+    color:
+        var(--text);
+}
+
+
+.gallery-slide-caption p {
+    font-size:
+        0.85rem;
+
+    color:
+        var(--text-muted);
+}
+
+
+/* ==========================================================================
+   5. TESTIMONIALS
+   ========================================================================== */
+
+.testimonial-card {
+    display:
+        flex;
+
+    flex-direction:
+        column;
+
+    justify-content:
+        space-between;
+
+    padding:
+        2.2rem;
+
+    background:
+        var(--card);
+
+    border:
+        1px solid var(--border);
+
+    border-radius:
+        var(--radius);
+
+    box-shadow:
+        var(--shadow-sm);
+
+    transition:
+        var(--transition);
+}
+
+
+.testimonial-card:hover {
+    transform:
+        translateY(-4px);
+
+    border-color:
+        var(--border-hover);
+
+    box-shadow:
+        var(--shadow-md);
+}
+
+
+.testimonial-quote {
+    margin-bottom:
+        1.5rem;
+
+    font-size:
+        1.05rem;
+
+    line-height:
+        1.7;
+
+    color:
+        var(--text);
+
+    font-style:
+        italic;
+}
+
+
+.testimonial-rating {
+    margin-bottom:
+        1rem;
+
+    color:
+        #F59E0B;
+
+    font-size:
+        1rem;
+
+    letter-spacing:
+        2px;
+}
+
+
+.testimonial-author {
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    gap:
+        0.85rem;
+
+    padding-top:
+        1.25rem;
+
+    border-top:
+        1px solid var(--border);
+}
+
+
+.testimonial-avatar {
+    width:
+        44px;
+
+    height:
+        44px;
+
+    display:
+        grid;
+
+    place-items:
+        center;
+
+    flex-shrink:
+        0;
+
+    background:
+        var(--primary);
+
+    color:
+        #FFFFFF;
+
+    border-radius:
+        50%;
+
+    font-size:
+        1rem;
+
+    font-weight:
+        800;
+}
+
+
+.testimonial-name {
+    font-family:
+        var(--font-heading);
+
+    font-size:
+        0.95rem;
+
+    font-weight:
+        700;
+
+    color:
+        var(--text);
+}
+
+
+.testimonial-role {
+    font-size:
+        0.8rem;
+
+    color:
+        var(--text-subtle);
+}
+
+
+/* ==========================================================================
+   6. CONTACT / STUDIO
+   ========================================================================== */
+
+.contact-grid {
+    display:
+        grid;
+
+    grid-template-columns:
+        1fr 1.3fr;
+
+    gap:
+        3rem;
+
+    align-items:
+        start;
+}
+
+
+.contact-card-info {
+    padding:
+        2.5rem;
+
+    background:
+        var(--card);
+
+    border:
+        1px solid var(--border);
+
+    border-radius:
+        var(--radius-lg);
+
+    box-shadow:
+        var(--shadow-sm);
+}
+
+
+.contact-detail-box {
+    display:
+        flex;
+
+    flex-direction:
+        column;
+
+    gap:
+        1.25rem;
+
+    margin-top:
+        1.5rem;
+}
+
+
+.contact-item {
+    display:
+        flex;
+
+    align-items:
+        flex-start;
+
+    gap:
+        1rem;
+}
+
+
+.contact-icon-pill {
+    width:
+        40px;
+
+    height:
+        40px;
+
+    display:
+        grid;
+
+    place-items:
+        center;
+
+    flex-shrink:
+        0;
+
+    background:
+        rgba(225, 29, 72, 0.1);
+
+    border:
+        1px solid rgba(225, 29, 72, 0.25);
+
+    border-radius:
+        var(--radius-sm);
+
+    color:
+        var(--primary);
+
+    font-size:
+        1.1rem;
+}
+
+
+.contact-item-text strong {
+    display:
+        block;
+
+    margin-bottom:
+        0.2rem;
+
+    font-family:
+        var(--font-heading);
+
+    font-size:
+        0.9rem;
+
+    color:
+        var(--text);
+}
+
+
+.contact-item-text p,
+.contact-item-text a {
+    font-size:
+        0.9rem;
+
+    color:
+        var(--text-muted);
+}
+
+
+.contact-item-text a:hover {
+    color:
+        var(--primary);
+}
+
+
+/* ==========================================================================
+   7. CAR DETAILS
+   ========================================================================== */
+
+.details-hero {
+    position:
+        relative;
+
+    padding:
+        8rem 0 3rem;
+
+    background:
+        var(--bg-alt);
+
+    border-bottom:
+        1px solid var(--border);
+}
+
+
+.details-hero-grid {
+    display:
+        grid;
+
+    grid-template-columns:
+        1.2fr 1fr;
+
+    gap:
+        3rem;
+
+    align-items:
+        center;
+}
+
+
+.details-gallery {
+    position:
+        relative;
+
+    overflow:
+        hidden;
+
+    background:
+        var(--card);
+
+    border:
+        1px solid var(--border);
+
+    border-radius:
+        var(--radius-lg);
+
+    box-shadow:
+        var(--shadow-md);
+}
+
+
+.details-gallery img {
+    width:
+        100%;
+
+    height:
+        auto;
+
+    object-fit:
+        cover;
+}
+
+
+.details-quick-specs {
+    display:
+        grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap:
+        1rem;
+
+    margin:
+        2rem 0;
+}
+
+
+.spec-box {
+    padding:
+        1.25rem
+        0.8rem;
+
+    text-align:
+        center;
+
+    background:
+        var(--card);
+
+    border:
+        1px solid var(--border);
+
+    border-radius:
+        var(--radius-sm);
+
+    box-shadow:
+        var(--shadow-sm);
+}
+
+
+.spec-box-val {
+    display:
+        block;
+
+    margin-bottom:
+        0.1rem;
+
+    font-family:
+        var(--font-heading);
+
+    font-size:
+        1.5rem;
+
+    font-weight:
+        900;
+
+    line-height:
+        1.1;
+
+    color:
+        var(--primary);
+}
+
+
+.spec-box-unit {
+    font-size:
+        0.75rem;
+
+    color:
+        var(--text-muted);
+}
+
+
+.spec-box-label {
+    display:
+        block;
+
+    margin-top:
+        0.35rem;
+
+    font-size:
+        0.72rem;
+
+    color:
+        var(--text-subtle);
+
+    text-transform:
+        uppercase;
+
+    letter-spacing:
+        0.05em;
+}
+
+
+/* ==========================================================================
+   8. PURE CSS TABS
+   ========================================================================== */
+
+.css-tabs {
+    display:
+        flex;
+
+    flex-direction:
+        column;
+
+    margin-top:
+        3rem;
+}
+
+
+.tab-nav {
+    display:
+        flex;
+
+    gap:
+        0.5rem;
+
+    margin-bottom:
+        2.5rem;
+
+    padding-bottom:
+        2px;
+
+    overflow-x:
+        auto;
+
+    border-bottom:
+        2px solid var(--border);
+}
+
+
+.tab-radio {
+    display:
+        none;
+}
+
+
+.tab-label {
+    padding:
+        0.85rem
+        1.6rem;
+
+    margin-bottom:
+        -2px;
+
+    white-space:
+        nowrap;
+
+    cursor:
+        pointer;
+
+    font-family:
+        var(--font-heading);
+
+    font-size:
+        0.95rem;
+
+    font-weight:
+        700;
+
+    color:
+        var(--text-muted);
+
+    border-bottom:
+        2px solid transparent;
+
+    transition:
+        var(--transition);
+}
+
+
+.tab-label:hover {
+    color:
+        var(--text);
+}
+
+
+#tab-overview:checked ~ .tab-nav
+label[for="tab-overview"],
+
+#tab-specs:checked ~ .tab-nav
+label[for="tab-specs"],
+
+#tab-features:checked ~ .tab-nav
+label[for="tab-features"],
+
+#tab-experience:checked ~ .tab-nav
+label[for="tab-experience"] {
+    color:
+        var(--primary);
+
+    border-bottom-color:
+        var(--primary);
+}
+
+
+.tab-panel {
+    display:
+        none;
+
+    animation:
+        fadeIn 0.4s ease;
+}
+
+
+#tab-overview:checked ~ .tab-content
+#panel-overview,
+
+#tab-specs:checked ~ .tab-content
+#panel-specs,
+
+#tab-features:checked ~ .tab-content
+#panel-features,
+
+#tab-experience:checked ~ .tab-content
+#panel-experience {
+    display:
+        block;
+}
+
+
+@keyframes fadeIn {
+
+    from {
+        opacity:
+            0;
+
+        transform:
+            translateY(8px);
+    }
+
+    to {
+        opacity:
+            1;
+
+        transform:
+            translateY(0);
+    }
+}
+
+
+.specs-table-list {
+    display:
+        grid;
+
+    grid-template-columns:
+        repeat(
+            auto-fit,
+            minmax(280px, 1fr)
+        );
+
+    gap:
+        1.25rem;
+}
+
+
+.specs-list-item {
+    display:
+        flex;
+
+    justify-content:
+        space-between;
+
+    padding:
+        1rem
+        1.25rem;
+
+    background:
+        var(--card);
+
+    border:
+        1px solid var(--border);
+
+    border-radius:
+        var(--radius-sm);
+}
+
+
+.specs-list-item span:first-child {
+    font-size:
+        0.9rem;
+
+    color:
+        var(--text-muted);
+}
+
+
+.specs-list-item span:last-child {
+    font-size:
+        0.92rem;
+
+    font-weight:
+        700;
+
+    color:
+        var(--text);
+}
+
+
+/* ==========================================================================
+   9. TIMELINE
+   ========================================================================== */
+
+.timeline-grid {
+    position:
+        relative;
+
+    display:
+        grid;
+
+    grid-template-columns:
+        repeat(
+            auto-fit,
+            minmax(240px, 1fr)
+        );
+
+    gap:
+        2rem;
+}
+
+
+.timeline-step {
+    position:
+        relative;
+
+    padding:
+        2.2rem
+        1.8rem;
+
+    background:
+        var(--card);
+
+    border:
+        1px solid var(--border);
+
+    border-radius:
+        var(--radius);
+
+    box-shadow:
+        var(--shadow-sm);
+
+    transition:
+        var(--transition);
+}
+
+
+.timeline-step:hover {
+    transform:
+        translateY(-6px);
+
+    border-color:
+        var(--border-hover);
+
+    box-shadow:
+        var(--shadow-md);
+}
+
+
+.timeline-step-num {
+    display:
+        block;
+
+    margin-bottom:
+        1rem;
+
+    font-family:
+        var(--font-heading);
+
+    font-size:
+        2.2rem;
+
+    font-weight:
+        900;
+
+    line-height:
+        1;
+
+    color:
+        var(--primary);
+}
+
+
+.timeline-step-title {
+    margin-bottom:
+        0.5rem;
+
+    font-family:
+        var(--font-heading);
+
+    font-size:
+        1.15rem;
+
+    font-weight:
+        800;
+
+    color:
+        var(--text);
+}
+
+
+.timeline-step-desc {
+    font-size:
+        0.9rem;
+
+    line-height:
+        1.6;
+
+    color:
+        var(--text-muted);
+}
+
+
+/* ==========================================================================
+   10. INVENTORY FILTER BAR
+   ========================================================================== */
+
+.filter-bar {
+    display:
+        flex;
+
+    flex-wrap:
+        wrap;
+
+    justify-content:
+        center;
+
+    gap:
+        0.5rem;
+
+    margin-bottom:
+        2.5rem;
+}
+
+
+.filter-radio {
+    display:
+        none;
+}
+
+
+.filter-pill {
+    padding:
+        0.6rem
+        1.4rem;
+
+    cursor:
+        pointer;
+
+    background:
+        var(--card);
+
+    border:
+        1px solid var(--border);
+
+    border-radius:
+        var(--radius-full);
+
+    color:
+        var(--text-muted);
+
+    font-family:
+        var(--font-heading);
+
+    font-size:
+        0.88rem;
+
+    font-weight:
+        700;
+
+    transition:
+        var(--transition);
+}
+
+
+.filter-pill:hover {
+    color:
+        var(--text);
+
+    border-color:
+        var(--primary);
+}
+
+
+#filter-all:checked ~ .filter-bar
+label[for="filter-all"],
+
+#filter-supercars:checked ~ .filter-bar
+label[for="filter-supercars"],
+
+#filter-electric:checked ~ .filter-bar
+label[for="filter-electric"],
+
+#filter-gt:checked ~ .filter-bar
+label[for="filter-gt"] {
+    background:
+        var(--primary);
+
+    border-color:
+        var(--primary);
+
+    color:
+        #FFFFFF;
+
+    box-shadow:
+        0 4px 14px var(--primary-glow);
+}
+
+
+/* Category card filtering */
+
+#filter-supercars:checked
+~ .cars-inventory-grid
+.car-card:not(.category-supercar),
+
+#filter-electric:checked
+~ .cars-inventory-grid
+.car-card:not(.category-electric),
+
+#filter-gt:checked
+~ .cars-inventory-grid
+.car-card:not(.category-gt) {
+    display:
+        none;
+}
+
+
+/* ==========================================================================
+   11. DARK MODE HERO
+   ========================================================================== */
+
+/*
+   Your existing global theme system controls most colors.
+
+   These rules make sure the hero remains cinematic in dark mode.
+*/
+
+body.dark-mode .hero,
+.dark-mode .hero {
+    background:
+        #050608;
+}
+
+
+body.dark-mode .hero-media img,
+.dark-mode .hero-media img {
+    filter:
+        brightness(0.70)
+        contrast(1.10)
+        saturate(0.95);
+}
+
+
+body.dark-mode .hero-overlay,
+.dark-mode .hero-overlay {
+    background:
+
+        linear-gradient(
+            90deg,
+            rgba(3, 5, 8, 0.97) 0%,
+            rgba(3, 5, 8, 0.90) 20%,
+            rgba(3, 5, 8, 0.67) 42%,
+            rgba(3, 5, 8, 0.25) 70%,
+            rgba(3, 5, 8, 0.18) 100%
+        ),
+
+        linear-gradient(
+            0deg,
+            rgba(3, 5, 8, 0.90) 0%,
+            rgba(3, 5, 8, 0.35) 35%,
+            transparent 70%
+        );
+}
+
+
+/* ==========================================================================
+   12. LIGHT MODE HERO
+   ========================================================================== */
+
+/*
+   IMPORTANT:
+
+   We DO NOT replace the background image in light mode.
+
+   Only the overlay and text contrast change.
+
+   This prevents the car image from looking like a completely
+   different website when switching themes.
+*/
+
+body.light-mode .hero,
+.light-mode .hero {
+    background:
+        #eef1f5;
+}
+
+
+body.light-mode .hero-media img,
+.light-mode .hero-media img {
+    filter:
+        brightness(0.90)
+        contrast(1.02)
+        saturate(0.90);
+}
+
+
+body.light-mode .hero-overlay,
+.light-mode .hero-overlay {
+    background:
+
+        linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.93) 0%,
+            rgba(255, 255, 255, 0.80) 28%,
+            rgba(255, 255, 255, 0.45) 50%,
+            rgba(255, 255, 255, 0.10) 78%,
+            rgba(255, 255, 255, 0.18) 100%
+        ),
+
+        linear-gradient(
+            0deg,
+            rgba(255, 255, 255, 0.55) 0%,
+            transparent 60%
+        );
+}
+
+
+body.light-mode .hero-kicker,
+.light-mode .hero-kicker {
+    color:
+        #111827;
+}
+
+
+body.light-mode .hero-title,
+.light-mode .hero-title {
+    color:
+        #111111;
+
+    text-shadow:
+        0 3px 18px rgba(255, 255, 255, 0.5);
+}
+
+
+body.light-mode .hero-desc,
+.light-mode .hero-desc {
+    color:
+        #374151;
+}
+
+
+body.light-mode .hero-actions .btn-glass,
+.light-mode .hero-actions .btn-glass {
+    background:
+        rgba(255, 255, 255, 0.45);
+
+    border-color:
+        rgba(17, 24, 39, 0.45);
+
+    color:
+        #111827;
+}
+
+
+body.light-mode .hero-actions .btn-glass:hover,
+.light-mode .hero-actions .btn-glass:hover {
+    background:
+        rgba(255, 255, 255, 0.75);
+
+    border-color:
+        #111827;
+}
+
+
+/* ==========================================================================
+   13. TABLET HERO
+   ========================================================================== */
+
+@media (max-width: 991px) {
+
+    .hero {
+        min-height:
+            90vh;
+
+        padding:
+            7rem 0 4rem;
+    }
+
+
+    .hero-content {
+        max-width:
+            560px;
+    }
+
+
+    .hero-title {
+        font-size:
+            clamp(
+                3.4rem,
+                10vw,
+                5.5rem
+            );
+    }
+
+
+    .hero-overlay {
+        background:
+
+            linear-gradient(
+                90deg,
+                rgba(3, 5, 8, 0.96) 0%,
+                rgba(3, 5, 8, 0.72) 55%,
+                rgba(3, 5, 8, 0.25) 100%
+            ),
+
+            linear-gradient(
+                0deg,
+                rgba(3, 5, 8, 0.80),
+                transparent 60%
+            );
+    }
+
+
+    body.light-mode .hero-overlay,
+    .light-mode .hero-overlay {
+        background:
+
+            linear-gradient(
+                90deg,
+                rgba(255, 255, 255, 0.93) 0%,
+                rgba(255, 255, 255, 0.72) 55%,
+                rgba(255, 255, 255, 0.18) 100%
+            ),
+
+            linear-gradient(
+                0deg,
+                rgba(255, 255, 255, 0.55),
+                transparent 60%
+            );
+    }
+
+
+    .details-hero-grid {
+        grid-template-columns:
+            1fr;
+    }
+
+
+    .contact-grid {
+        grid-template-columns:
+            1fr;
+    }
+
+
+    .details-quick-specs {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+}
+
+
+/* ==========================================================================
+   14. MOBILE HERO
+   ========================================================================== */
+
+@media (max-width: 767px) {
+
+    .hero {
+        min-height:
+            100svh;
+
+        align-items:
+            flex-end;
+
+        padding:
+            7rem 0 3.5rem;
+    }
+
+
+    .hero-media img {
+        object-position:
+            68% center;
+
+        filter:
+            brightness(0.58)
+            contrast(1.08)
+            saturate(0.90);
+    }
+
+
+    .hero-overlay {
+        background:
+
+            linear-gradient(
+                180deg,
+                rgba(3, 5, 8, 0.40) 0%,
+                rgba(3, 5, 8, 0.70) 48%,
+                rgba(3, 5, 8, 0.98) 100%
+            );
+    }
+
+
+    body.light-mode .hero-media img,
+    .light-mode .hero-media img {
+        filter:
+            brightness(0.82)
+            contrast(1.04)
+            saturate(0.88);
+    }
+
+
+    body.light-mode .hero-overlay,
+    .light-mode .hero-overlay {
+        background:
+
+            linear-gradient(
+                180deg,
+                rgba(255, 255, 255, 0.20) 0%,
+                rgba(255, 255, 255, 0.60) 48%,
+                rgba(255, 255, 255, 0.94) 100%
+            );
+    }
+
+
+    .hero-content {
+        width:
+            100%;
+
+        max-width:
+            100%;
+
+        padding-top:
+            2rem;
+    }
+
+
+    .hero-kicker {
+        margin-bottom:
+            1rem;
+
+        font-size:
+            0.72rem;
+    }
+    .hero-title {
+        font-size:
+            clamp(
+                3.2rem,
+                15vw,
+                5rem
+            );
+        line-height:
+            0.95;
+    }
+    .hero-line {
+        margin-top:
+            1.5rem;
+        margin-bottom:
+            1.5rem;
+    }
+    .hero-desc {
+        margin-bottom:
+            1.5rem;
+        font-size:
+            0.95rem;
+        line-height:
+            1.65;
+    }
+    .hero-actions {
+        width:
+            100%;
+        flex-direction:
+            column;
+        align-items:
+            stretch;
+        gap:
+            0.75rem;
+    }
+    .hero-btn {
+        width:
+            100%;
+        min-width:
+            0;
+        min-height:
+            54px;
+    }
+    .brand-grid {
+        grid-template-columns:
+            repeat(2, 1fr);
+        gap:
+            0.75rem;
+    }
+    .brand-item {
+        font-size:
+            0.8rem;
+        padding:
+            0.65rem 0.5rem;
+        letter-spacing:
+            0.10em;
+    }
+    .stats-grid {
+        grid-template-columns:
+            repeat(2, 1fr);
+        gap:
+            0.75rem;
+    }
+    .stat-card {
+        padding:
+            1.5rem 0.8rem;
+    }
+    .stat-number {
+        font-size:
+            2.1rem;
+    }
+    .stat-label {
+        font-size:
+            0.75rem;
+    }
+    .stat-subtext {
+        font-size:
+            0.72rem;
+    }
+    .gallery-slide {
+        flex:
+            0 0 84vw;
+    }
+    .testimonial-card {
+        padding:
+            1.6rem;
+    }
+    .contact-card-info {
+        padding:
+            1.6rem;
+    }
+    .details-hero {
+        padding:
+            7rem 0 2rem;
+    }
+    .details-quick-specs {
+        grid-template-columns:
+            repeat(2, 1fr);
+        gap:
+            0.75rem;
+    }
+    .spec-box {
+        padding:
+            1rem 0.5rem;
+    }
+    .spec-box-val {
+        font-size:
+            1.25rem;
+    }
+    .tab-nav {
+        margin-bottom:
+            1.75rem;
+    }
+    .tab-label {
+        padding:
+            0.75rem 1rem;
+        font-size:
+            0.82rem;
+    }
+    .specs-table-list {
+        grid-template-columns:
+            1fr;
+    }
+    .timeline-grid {
+        grid-template-columns:
+            1fr;
+        gap:
+            1rem;
+    }
+    .timeline-step {
+        padding:
+            1.6rem;
+    }
+    .filter-bar {
+        justify-content:
+            flex-start;
+        overflow-x:
+            auto;
+        flex-wrap:
+            nowrap;
+        padding-bottom:
+            0.5rem;
+    }
+    .filter-pill {
+        flex-shrink:
+            0;
+    }
+}
+@media (max-width: 420px) {
+    .hero {
+        padding:
+            6.5rem 0 2.5rem;
+    }
+    .hero-title {
+        font-size:
+            3.25rem;
+    }
+    .hero-desc {
+        font-size:
+            0.90rem;
+    }
+    .hero-btn {
+        min-height:
+            52px;
+        font-size:
+            0.88rem;
+    }
+    .brand-grid {
+        grid-template-columns:
+            1fr 1fr;
+    }
+    .stats-grid {
+        grid-template-columns:
+            1fr 1fr;
+    }
+    .stat-number {
+        font-size:
+            1.8rem;
+    }
+    .gallery-slide {
+        flex:
+            0 0 88vw;
+    }
+    .details-quick-specs {
+        grid-template-columns:
+            1fr 1fr;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .hero-media img {
+        animation:
+            none;
+    }
+    .hero-btn,
+    .hero-btn span,
+    .gallery-slide,
+    .gallery-slide-img img,
+    .stat-card,
+    .timeline-step {
+        transition:
+            none;
+    }
+}

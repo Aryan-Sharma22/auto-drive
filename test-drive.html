@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Book a Private Test Drive at AutoDrive Studio. Experience precision handling, acceleration, and luxury engineering firsthand.">
+    <title>AutoDrive | Private Test Drive</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/home.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/cart.css">
+    <script src="js/theme.js" defer></script>
+</head>
+<body>
+    <!-- Theme Switcher -->
+    <input type="checkbox" id="theme-toggle" class="theme-checkbox" aria-label="Toggle light and dark color themes">
+
+    <!-- Global Navigation Header -->
+    <header class="navbar" id="navbar">
+        <nav class="nav-container" aria-label="Main Navigation">
+            <a href="home.html" class="logo" aria-label="AutoDrive Home">
+                Auto<span>Drive</span>
+            </a>
+
+            <input type="checkbox" id="menu-toggle" class="nav-checkbox" aria-label="Toggle mobile menu drawer">
+
+            <ul class="nav-menu">
+                <li><a href="home.html">Home</a></li>
+                <li><a href="home.html#about">About</a></li>
+                <li><a href="cars.html">Collection</a></li>
+                <li><a href="rent.html">Rent</a></li>
+                <li><a href="purchase.html">Purchase</a></li>
+                <li><a href="test-drive.html" class="active">Test Drive</a></li>
+            </ul>
+
+            <div class="nav-controls">
+<a class="navbar-cart-link" href="cart.html" aria-label="Shopping cart">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+    <span class="cart-count" data-cart-count hidden>0</span>
+</a>
+<div class="nav-auth">
+    <a href="login.html" class="btn-auth-link" id="nav-login">
+        Login
+    </a>
+
+    <a href="signup.html" class="btn-auth-cta" id="nav-signup">
+        Sign Up
+    </a>
+
+    <div id="nav-account" hidden>
+        <button
+            id="account-btn"
+            type="button"
+            aria-label="Open account menu"
+            aria-expanded="false"
+        >
+            <span id="account-initial">U</span>
+        </button>
+
+        <div id="account-dropdown" hidden>
+            <p id="account-name"></p>
+
+            <a href="profile.html">View Profile</a>
+            <a href="profile.html#change-profile">Change Profile</a>
+            <a href="favorite-cars.html">Favorite Cars</a>
+
+            <button id="logout-btn" type="button">
+                Logout
+            </button>
+        </div>
+    </div>
+</div>
+
+
+                <label for="theme-toggle" class="theme-toggle-label" title="Switch Theme">
+                    <span class="toggle-pill">
+                        <span class="icon">🌙</span>
+                        <span class="icon">☀️</span>
+                        <span class="thumb"></span>
+                    </span>
+                </label>
+
+                <label for="menu-toggle" class="nav-toggle-label" aria-label="Open Menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </label>
+            </div>
+        </nav>
+    </header>
+
+    <main style="padding-top: 76px;">
+        <!-- Test Drive Hero Banner -->
+        <section class="section-sm section-dark-band">
+            <div class="container">
+                <div class="section-header centered" style="margin-bottom: 0;">
+                    <span class="section-kicker">Behind The Wheel</span>
+                    <h1 class="section-title">Feel the difference.</h1>
+                    <p class="section-desc centered">
+                        Numbers and photographs can only tell part of the story. Take the driver's seat on our curated test loops with a factory-trained copilot.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4-Step Timeline Process -->
+        <section class="section">
+            <div class="container">
+                <div class="section-header centered">
+                    <span class="section-kicker">The Experience Roadmap</span>
+                    <h2 class="section-title">How Your Test Drive Works</h2>
+                </div>
+
+                <div class="timeline-grid">
+                    <div class="timeline-step">
+                        <span class="timeline-step-num">01</span>
+                        <h3 class="timeline-step-title">Choose your car</h3>
+                        <p class="timeline-step-desc">
+                            Select your vehicle of interest from our stable of Porsche, Tesla, Lamborghini, Audi, BMW, or Mercedes-AMG machines.
+                        </p>
+                    </div>
+
+                    <div class="timeline-step">
+                        <span class="timeline-step-num">02</span>
+                        <h3 class="timeline-step-title">Select a time</h3>
+                        <p class="timeline-step-desc">
+                            Pick an uninterrupted 60-minute window tailored to your schedule with dedicated showroom hospitality.
+                        </p>
+                    </div>
+
+                    <div class="timeline-step">
+                        <span class="timeline-step-num">03</span>
+                        <h3 class="timeline-step-title">Visit AutoDrive</h3>
+                        <p class="timeline-step-desc">
+                            Arrive at our Rajpura Studio for a warm espresso, vehicle feature walkthrough, and driving mode briefing.
+                        </p>
+                    </div>
+
+                    <div class="timeline-step">
+                        <span class="timeline-step-num">04</span>
+                        <h3 class="timeline-step-title">Experience the drive</h3>
+                        <p class="timeline-step-desc">
+                            Take the wheel across highway straights, switchbacks, and open road stretches designed to showcase real capability.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Test Drive Booking Form Section -->
+        <section class="section section-dark-band" id="booking-section">
+            <div class="container container-narrow">
+                <div class="form-card">
+                    <div class="section-header centered">
+                        <span class="section-kicker">Private Reservation</span>
+                        <h2 class="section-title">Book Your Test Drive</h2>
+                        <p class="section-desc centered">
+                            Complete the reservation form below. Our showroom concierge will confirm your slot via email or phone within a few hours.
+                        </p>
+                    </div>
+
+                    <div class="demo-badge-banner">
+                        <span>ℹ️</span>
+                        <div><strong>Academic Project Form:</strong> Submitting this booking sends a demonstration reservation to our test drive desk.</div>
+                    </div>
+
+                    <form action="test-drive.html#booking-section" method="GET">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="td-car">Choose Your Car *</label>
+                                <select id="td-car" class="form-control" name="car" required>
+                                    <option value="">-- Select Performance Car --</option>
+                                    <option value="porsche-911">Porsche 911 Carrera (379 HP / Rear-Engine)</option>
+                                    <option value="tesla-plaid">Tesla Model S Plaid (1,020 HP / Electric)</option>
+                                    <option value="lamborghini-huracan">Lamborghini Huracán (631 HP / V10)</option>
+                                    <option value="audi-r8">Audi R8 V10 Performance (602 HP / AWD)</option>
+                                    <option value="bmw-i8">BMW i8 Roadster (369 HP / Hybrid)</option>
+                                    <option value="mercedes-amg">Mercedes-AMG GT Black Series (720 HP / V8)</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="td-date">Choose Date *</label>
+                                <input type="date" id="td-date" class="form-control" name="date" required>
+                            </div>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="td-time">Choose Preferred Time *</label>
+                                <select id="td-time" class="form-control" name="time" required>
+                                    <option value="morning">Morning Session (10:30 AM – 11:30 AM)</option>
+                                    <option value="midday">Midday Session (2:00 PM – 3:00 PM)</option>
+                                    <option value="afternoon">Afternoon Session (4:30 PM – 5:30 PM)</option>
+                                    <option value="sunset">Sunset Drive (6:30 PM – 7:30 PM)</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="td-experience">Driving Experience Level</label>
+                                <select id="td-experience" class="form-control" name="experience">
+                                    <option value="experienced">Experienced Sports Car Driver (3+ Years)</option>
+                                    <option value="intermediate">Intermediate Performance Enthusiast (1–3 Years)</option>
+                                    <option value="track">Track-Day Certified / Club Racer</option>
+                                    <option value="new">New to Exotic Vehicles (Chaperoned Only)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="td-name">Your Full Name *</label>
+                                <input type="text" id="td-name" class="form-control" name="name" placeholder="e.g. Aryan Sharma" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="td-email">Email Address *</label>
+                                <input type="email" id="td-email" class="form-control" name="email" placeholder="e.g. aryan@example.com" required>
+                            </div>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="td-phone">Phone Number *</label>
+                                <input type="tel" id="td-phone" class="form-control" name="phone" placeholder="e.g. +91 98765 43210" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="td-location">Showroom Studio *</label>
+                                <input type="text" id="td-location" class="form-control" value="AutoDrive Studio, Rajpura, Punjab" readonly>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="td-special">Special Request / Focus Area</label>
+                            <textarea id="td-special" class="form-control" name="special" placeholder="e.g. Interested in testing launch control, assessing cabin ergonomics, or evaluating highway sound insulation..."></textarea>
+                        </div>
+
+                        <div class="form-check">
+                            <input type="checkbox" id="td-agree" name="terms" required>
+                            <label for="td-agree" class="form-check-label">
+                                I confirm that I hold a valid non-probationary driver's license and agree to comply with AutoDrive safety guidelines during the test drive.
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-block">Confirm Test Drive Booking &rarr;</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Global Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="home.html" class="logo">Auto<span>Drive</span></a>
+                    <p>Premier automotive discovery for drivers who value design, performance, and confidence.</p>
+                </div>
+
+                <div>
+                    <h3 class="footer-title">Showroom</h3>
+                    <ul class="footer-links">
+                        <li><a href="cars.html">All Vehicles</a></li>
+                        <li><a href="car-details.html">Porsche 911 Carrera</a></li>
+                        <li><a href="rent.html">Luxury Rental Fleet</a></li>
+                        <li><a href="purchase.html">Purchase & Finance</a></li>
+                        <li><a href="test-drive.html">Book Test Drive</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="footer-title">Account</h3>
+                    <ul class="footer-links">
+                        <li><a href="login.html">Client Sign In</a></li>
+                        <li><a href="signup.html">Create Account</a></li>
+                        <li><a href="home.html#about">Our Story</a></li>
+                        <li><a href="home.html#faq">FAQ & Support</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="footer-title">Studio Location</h3>
+                    <div class="footer-contact-item">
+                        <span>📍</span>
+                        <span>AutoDrive Studio, Chandigarh Road, Rajpura, Punjab</span>
+                    </div>
+                    <div class="footer-contact-item">
+                        <span>📞</span>
+                        <span>+91 98765 43210</span>
+                    </div>
+                    <div class="footer-contact-item">
+                        <span>✉️</span>
+                        <span>concierge@autodrive.com</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 AutoDrive Luxury Automotive. All rights reserved.</p>
+                <div class="footer-bottom-links">
+                    <a href="test-drive.html">Back to Top &uarr;</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="js/navbar-account.js"></script>
+    <script src="js/cart.js"></script>
+</body>
+</html>

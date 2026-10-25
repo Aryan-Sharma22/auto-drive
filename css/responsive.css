@@ -1,0 +1,281 @@
+
+/* ==========================================================================
+   AutoDrive Luxury Automotive Showroom - Responsive Stylesheet (responsive.css)
+   Pure CSS Mobile-First and Adaptive Breakpoints
+   ========================================================================== */
+
+
+/* --------------------------------------------------------------------------
+   1. Large Displays & Desktop (>= 992px)
+   -------------------------------------------------------------------------- */
+
+@media (min-width: 992px) {
+    .nav-toggle-label {
+        display: none !important;
+    }
+
+    .nav-menu {
+        display: flex !important;
+        position: static;
+        flex-direction: row;
+        width: auto;
+        padding: 0;
+        background: transparent;
+        border: none;
+        box-shadow: none;
+    }
+
+    .nav-controls {
+        order: 3;
+    }
+
+    .hero-media img {
+        object-position: 75% center;
+    }
+}
+
+
+/* --------------------------------------------------------------------------
+   2. Tablets & Mobile Drawer Navigation (< 992px)
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 991px) {
+    .nav-toggle-label {
+        display: flex;
+    }
+
+    /* Keep the authentication/account container visible */
+    .nav-auth {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    /* Mobile Navigation Drawer */
+    .nav-menu {
+        position: absolute;
+        top: 76px;
+        left: 0;
+        width: 100%;
+        display: none;
+        flex-direction: column;
+        gap: 0;
+        padding: 0.5rem 1.25rem 1rem;
+        background: var(--card);
+        border-bottom: 1px solid var(--border);
+        box-shadow: var(--shadow-lg);
+        max-height: calc(100vh - 76px);
+        overflow-y: auto;
+        z-index: 999;
+    }
+
+    /* Drawer Reveal via pure CSS checkbox */
+    .nav-checkbox:checked ~ .nav-menu {
+        display: flex;
+    }
+
+    .nav-menu li {
+        width: 100%;
+    }
+
+    .nav-menu a {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        padding: 0.85rem 0.75rem;
+        font-size: 0.95rem;
+        font-weight: 600;
+        border-radius: var(--radius-sm);
+        border-bottom: 1px solid var(--border);
+        background: transparent;
+        color: var(--text-muted);
+        transition: var(--transition);
+    }
+
+    .nav-menu li:last-child a {
+        border-bottom: none;
+    }
+
+    .nav-menu a:hover,
+    .nav-menu a.active {
+        color: var(--text);
+        background: rgba(225, 29, 72, 0.08);
+        padding-left: 1.1rem;
+    }
+
+    .nav-menu a.active {
+        color: var(--primary);
+        font-weight: 700;
+    }
+
+    /* Layout Grids to Single Column */
+    .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .details-hero-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 2.5rem;
+    }
+}
+
+
+/* --------------------------------------------------------------------------
+   3. Medium Mobile & Phablets (< 768px)
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 767px) {
+    .section {
+        padding: 3.5rem 0;
+    }
+
+    .hero {
+        min-height: auto;
+        padding: 6.5rem 0 3.5rem;
+    }
+
+    .hero-media img {
+        object-position: 70% center;
+        opacity: var(--hero-img-opacity);
+    }
+
+    .hero-overlay {
+        background:
+            linear-gradient(
+                180deg,
+                var(--hero-overlay-1) 0%,
+                var(--hero-overlay-2) 60%,
+                var(--hero-overlay-1) 100%
+            );
+    }
+
+    .hero-title {
+        font-size: clamp(2.4rem, 10vw, 3.5rem);
+    }
+
+    .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .hero-actions .btn {
+        width: 100%;
+    }
+
+    .hero-highlights {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .hero-highlight-pill {
+        width: 100%;
+    }
+
+    .details-quick-specs {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.75rem;
+    }
+
+    .brand-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.75rem;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+        gap: 0.75rem;
+    }
+
+    .footer-bottom-links {
+        justify-content: center;
+    }
+
+    .auth-card {
+        padding: 1.8rem 1.4rem;
+    }
+
+    .form-card {
+        padding: 1.5rem 1.25rem;
+    }
+
+    .gallery-slide {
+        flex: 0 0 85vw;
+    }
+}
+
+
+/* --------------------------------------------------------------------------
+   4. Small Mobile (320px - 414px)
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 414px) {
+    .container {
+        width: 92%;
+    }
+
+    .logo {
+        font-size: 1.3rem;
+    }
+
+    .toggle-pill {
+        width: 50px;
+        height: 26px;
+    }
+
+    .toggle-pill .thumb {
+        width: 18px;
+        height: 18px;
+        top: 3px;
+        left: 3px;
+    }
+
+    body:has(#theme-toggle:checked) .toggle-pill .thumb {
+        transform: translateX(24px);
+    }
+
+    .car-card-specs {
+        grid-template-columns: 1fr;
+        gap: 0.4rem;
+    }
+
+    .car-card-actions {
+        grid-template-columns: 1fr;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .brand-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .spec-box-val {
+        font-size: 1.3rem;
+    }
+
+    .timeline-step {
+        padding: 1.5rem 1.2rem;
+    }
+
+    .specs-table-list {
+        grid-template-columns: 1fr;
+    }
+}

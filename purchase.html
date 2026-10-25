@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AutoDrive Purchase & Acquisition - Explore certified luxury and exotic vehicles for acquisition with transparent financing estimates and concierge consultation.">
+    <title>AutoDrive | Purchase & Finance</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/home.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/favorite-cars.css">
+    <link rel="stylesheet" href="css/cart.css">
+    <script src="js/theme.js" defer></script>
+</head>
+<body>
+    <!-- Theme Switcher -->
+    <input type="checkbox" id="theme-toggle" class="theme-checkbox" aria-label="Toggle light and dark color themes">
+
+    <!-- Global Navigation Header -->
+    <header class="navbar" id="navbar">
+        <nav class="nav-container" aria-label="Main Navigation">
+            <a href="home.html" class="logo" aria-label="AutoDrive Home">
+                Auto<span>Drive</span>
+            </a>
+
+            <input type="checkbox" id="menu-toggle" class="nav-checkbox" aria-label="Toggle mobile menu drawer">
+
+            <ul class="nav-menu">
+                <li><a href="home.html">Home</a></li>
+                <li><a href="home.html#about">About</a></li>
+                <li><a href="cars.html">Collection</a></li>
+                <li><a href="rent.html">Rent</a></li>
+                <li><a href="purchase.html" class="active">Purchase</a></li>
+                <li><a href="test-drive.html">Test Drive</a></li>
+            </ul>
+
+            <div class="nav-controls">
+<a class="navbar-cart-link" href="cart.html" aria-label="Shopping cart">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+    <span class="cart-count" data-cart-count hidden>0</span>
+</a>
+<div class="nav-auth">
+    <a href="login.html" class="btn-auth-link" id="nav-login">
+        Login
+    </a>
+
+    <a href="signup.html" class="btn-auth-cta" id="nav-signup">
+        Sign Up
+    </a>
+
+    <div id="nav-account" hidden>
+        <button
+            id="account-btn"
+            type="button"
+            aria-label="Open account menu"
+            aria-expanded="false"
+        >
+            <span id="account-initial">U</span>
+        </button>
+
+        <div id="account-dropdown" hidden>
+            <p id="account-name"></p>
+
+            <a href="profile.html">View Profile</a>
+            <a href="profile.html#change-profile">Change Profile</a>
+            <a href="favorite-cars.html">Favorite Cars</a>
+
+            <button id="logout-btn" type="button">
+                Logout
+            </button>
+        </div>
+    </div>
+</div>
+
+
+                <label for="theme-toggle" class="theme-toggle-label" title="Switch Theme">
+                    <span class="toggle-pill">
+                        <span class="icon">🌙</span>
+                        <span class="icon">☀️</span>
+                        <span class="thumb"></span>
+                    </span>
+                </label>
+
+                <label for="menu-toggle" class="nav-toggle-label" aria-label="Open Menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </label>
+            </div>
+        </nav>
+    </header>
+
+    <main style="padding-top: 76px;">
+        <!-- Purchase Hero Banner -->
+        <section class="section-sm section-dark-band">
+            <div class="container">
+                <div class="section-header centered" style="margin-bottom: 0;">
+                    <span class="section-kicker">Acquisition & Ownership</span>
+                    <h1 class="section-title">Find your next performance machine.</h1>
+                    <p class="section-desc centered">
+                        Browse certified brand-new allocations and verified pre-owned exotic sports cars. Transparent valuation, flexible financing models, and bespoke acquisition advisory.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Search & Filter Visual Area -->
+        <section class="section" style="padding-bottom: 2rem;">
+            <div class="container">
+                <div class="form-card" style="padding: 1.5rem 2rem;">
+                    <form action="purchase.html" method="GET" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)) auto; gap: 1rem; align-items: end;">
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label for="search-brand" style="font-size: 0.78rem;">Brand</label>
+                            <select id="search-brand" class="form-control" name="brand">
+                                <option value="all">All Brands</option>
+                                <option value="porsche">Porsche</option>
+                                <option value="tesla">Tesla</option>
+                                <option value="lamborghini">Lamborghini</option>
+                                <option value="audi">Audi</option>
+                                <option value="bmw">BMW</option>
+                                <option value="mercedes">Mercedes-AMG</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label for="search-condition" style="font-size: 0.78rem;">Condition</label>
+                            <select id="search-condition" class="form-control" name="condition">
+                                <option value="all">New & Certified</option>
+                                <option value="new">Brand New Allocation</option>
+                                <option value="cpo">Certified Pre-Owned</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label for="search-price" style="font-size: 0.78rem;">Price Range</label>
+                            <select id="search-price" class="form-control" name="price">
+                                <option value="all">Any Price</option>
+                                <option value="under150k">Under $150,000</option>
+                                <option value="150k-250k">$150,000 – $250,000</option>
+                                <option value="above250k">$250,000+</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label for="search-body" style="font-size: 0.78rem;">Body Type</label>
+                            <select id="search-body" class="form-control" name="body">
+                                <option value="all">All Styles</option>
+                                <option value="coupe">Coupe</option>
+                                <option value="sedan">Sedan</option>
+                                <option value="roadster">Roadster / Convertible</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" style="height: 48px;">Search Fleet</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Purchase Inventory -->
+        <section class="section" style="padding-top: 1rem;">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-kicker">Verified Showroom Inventory</span>
+                    <h2 class="section-title">Available for Immediate Acquisition</h2>
+                </div>
+
+                <div class="grid-3">
+                    <!-- 1. Porsche 911 Carrera -->
+                    <article class="car-card">
+                        <div class="car-card-media">
+                            <img src="images/porsche911.png" alt="Porsche 911 Carrera">
+                            <span class="car-card-brand">Porsche</span>
+                            <span class="car-card-price-tag">$122,000</span>
+                        </div>
+                        <div class="car-card-body">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
+                                <span class="badge badge-primary">Certified New</span>
+                                <span style="font-size: 0.8rem; color: var(--text-muted);">Year: 2026</span>
+                            </div>
+                            <h3 class="car-card-title">Porsche 911 Carrera</h3>
+                            
+                            <div style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 1.25rem;">
+                                <div>• <strong>Mileage:</strong> 15 miles (Delivery Only)</div>
+                                <div>• <strong>Transmission:</strong> 8-Speed PDK Dual-Clutch</div>
+                                <div>• <strong>Fuel:</strong> 3.0L Twin-Turbo Petrol</div>
+                                <div>• <strong>Location:</strong> AutoDrive Studio — Rajpura</div>
+                            </div>
+
+                            <a href="#purchase-form" class="btn btn-primary btn-block">Inquire to Purchase &darr;</a>
+                        </div>
+                    </article>
+
+                    <!-- 2. Lamborghini Huracán -->
+                    <article class="car-card">
+                        <div class="car-card-media">
+                            <img src="images/lamborghini.jpg" alt="Lamborghini Huracán">
+                            <span class="car-card-brand">Lamborghini</span>
+                            <span class="car-card-price-tag">$249,865</span>
+                        </div>
+                        <div class="car-card-body">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
+                                <span class="badge badge-primary">Certified Pre-Owned</span>
+                                <span style="font-size: 0.8rem; color: var(--text-muted);">Year: 2025</span>
+                            </div>
+                            <h3 class="car-card-title">Lamborghini Huracán</h3>
+                            
+                            <div style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 1.25rem;">
+                                <div>• <strong>Mileage:</strong> 1,840 miles</div>
+                                <div>• <strong>Transmission:</strong> 7-Speed LDF Dual-Clutch</div>
+                                <div>• <strong>Fuel:</strong> 5.2L Naturally Aspirated V10</div>
+                                <div>• <strong>Location:</strong> AutoDrive Studio — Rajpura</div>
+                            </div>
+
+                            <a href="#purchase-form" class="btn btn-primary btn-block">Inquire to Purchase &darr;</a>
+                        </div>
+                    </article>
+
+                    <!-- 3. Tesla Model S Plaid -->
+                    <article class="car-card">
+                        <div class="car-card-media">
+                            <img src="images/teslas.webp" alt="Tesla Model S Plaid">
+                            <span class="car-card-brand">Tesla</span>
+                            <span class="car-card-price-tag">$89,990</span>
+                        </div>
+                        <div class="car-card-body">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
+                                <span class="badge badge-primary">Brand New Build</span>
+                                <span style="font-size: 0.8rem; color: var(--text-muted);">Year: 2026</span>
+                            </div>
+                            <h3 class="car-card-title">Tesla Model S Plaid</h3>
+                            
+                            <div style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 1.25rem;">
+                                <div>• <strong>Mileage:</strong> 8 miles (Factory Fresh)</div>
+                                <div>• <strong>Transmission:</strong> Single-Speed Direct Drive</div>
+                                <div>• <strong>Fuel:</strong> 100 kWh Tri-Motor Electric</div>
+                                <div>• <strong>Location:</strong> AutoDrive Studio — Rajpura</div>
+                            </div>
+
+                            <a href="#purchase-form" class="btn btn-primary btn-block">Inquire to Purchase &darr;</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Finance & Lease Estimation Section -->
+        <section class="section section-dark-band">
+            <div class="container">
+                <div class="section-header centered">
+                    <span class="section-kicker">Finance & Lease Overview</span>
+                    <h2 class="section-title">Transparent Ownership Estimates</h2>
+                    <p class="section-desc centered">
+                        Explore representative financing structures designed with leading luxury automotive banking partners.
+                    </p>
+                </div>
+
+                <div class="grid-3">
+                    <div class="card">
+                        <span class="card-number">36 Mo</span>
+                        <h3 class="card-title">Premier Lease</h3>
+                        <p class="card-text">Ideal for drivers who prefer upgrading to newer allocations every 3 years with full factory warranty coverage.</p>
+                        <div style="margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--border); font-size: 0.9rem;">
+                            <div>• <strong>Down Payment:</strong> 15% – 20%</div>
+                            <div>• <strong>Annual Mileage:</strong> Up to 10,000 mi</div>
+                            <div>• <strong>End of Term:</strong> Purchase Option / Return</div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <span class="card-number">60 Mo</span>
+                        <h3 class="card-title">Traditional Ownership</h3>
+                        <p class="card-text">Structured loan amortizations tailored to permanent collectors with competitive luxury APR rates.</p>
+                        <div style="margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--border); font-size: 0.9rem;">
+                            <div>• <strong>Down Payment:</strong> 10% – 25%</div>
+                            <div>• <strong>APR:</strong> Starting from 4.9% fixed</div>
+                            <div>• <strong>Title:</strong> Full unencumbered ownership</div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <span class="card-number">Cash</span>
+                        <h3 class="card-title">Direct Wire Purchase</h3>
+                        <p class="card-text">Expedited same-day closing, title transfer, and enclosed door-to-door flatbed delivery across India and worldwide.</p>
+                        <div style="margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--border); font-size: 0.9rem;">
+                            <div>• <strong>Turnaround:</strong> 24–48 Hours</div>
+                            <div>• <strong>Benefits:</strong> Complimentary Track Pass</div>
+                            <div>• <strong>Transport:</strong> Included</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Request Purchase Information Form -->
+        <section class="section" id="purchase-form">
+            <div class="container container-narrow">
+                <div class="form-card">
+                    <div class="section-header centered">
+                        <span class="section-kicker">Acquisition Request</span>
+                        <h2 class="section-title">Request Purchase Information</h2>
+                        <p class="section-desc centered">
+                            Submit your vehicle interest for a formal quotation, window sticker review, or customized finance schedule.
+                        </p>
+                    </div>
+
+                    <div class="demo-badge-banner">
+                        <span>ℹ️</span>
+                        <div><strong>Academic Demo Notice:</strong> AutoDrive is an educational student showcase. No real purchase transactions or binding contracts occur.</div>
+                    </div>
+
+                    <form action="purchase.html#purchase-form" method="GET">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="purchase-name">Full Name *</label>
+                                <input type="text" id="purchase-name" class="form-control" name="name" placeholder="e.g. Aryan Sharma" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="purchase-email">Email Address *</label>
+                                <input type="email" id="purchase-email" class="form-control" name="email" placeholder="e.g. aryan@example.com" required>
+                            </div>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="purchase-phone">Phone Number *</label>
+                                <input type="tel" id="purchase-phone" class="form-control" name="phone" placeholder="e.g. +91 98765 43210" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="purchase-car">Vehicle of Interest *</label>
+                                <select id="purchase-car" class="form-control" name="car" required>
+                                    <option value="porsche-911">Porsche 911 Carrera ($122,000)</option>
+                                    <option value="lamborghini-huracan">Lamborghini Huracán ($249,865)</option>
+                                    <option value="tesla-model-s">Tesla Model S Plaid ($89,990)</option>
+                                    <option value="audi-r8">Audi R8 V10 Performance ($158,600)</option>
+                                    <option value="bmw-i8">BMW i8 Roadster ($147,500)</option>
+                                    <option value="mercedes-amg-gt">Mercedes-AMG GT Black Series ($325,000)</option>
+                                    <option value="custom">Custom Factory Allocation / Sourcing</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="purchase-structure">Preferred Structure</label>
+                                <select id="purchase-structure" class="form-control" name="structure">
+                                    <option value="finance">Structured Financing (36–60 Months)</option>
+                                    <option value="lease">Executive Lease</option>
+                                    <option value="cash">Outright Purchase</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="purchase-timeframe">Purchase Timeframe</label>
+                                <select id="purchase-timeframe" class="form-control" name="timeframe">
+                                    <option value="immediate">Immediate (Ready in Showroom)</option>
+                                    <option value="30days">Within 30 Days</option>
+                                    <option value="future">Planning for next 3–6 Months</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="purchase-tradein">Trade-In Vehicle Details (Optional)</label>
+                            <input type="text" id="purchase-tradein" class="form-control" name="tradein" placeholder="e.g. 2023 BMW M3 Competition, 12,000 miles">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="purchase-notes">Additional Inquiries</label>
+                            <textarea id="purchase-notes" class="form-control" name="notes" placeholder="Specify any factory options, color preferences, or delivery requests..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-block">Submit Purchase Inquiry &rarr;</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Global Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="home.html" class="logo">Auto<span>Drive</span></a>
+                    <p>Premier automotive discovery for drivers who value design, performance, and confidence.</p>
+                </div>
+
+                <div>
+                    <h3 class="footer-title">Showroom</h3>
+                    <ul class="footer-links">
+                        <li><a href="cars.html">All Vehicles</a></li>
+                        <li><a href="car-details.html">Porsche 911 Carrera</a></li>
+                        <li><a href="rent.html">Luxury Rental Fleet</a></li>
+                        <li><a href="purchase.html">Purchase & Finance</a></li>
+                        <li><a href="test-drive.html">Book Test Drive</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="footer-title">Account</h3>
+                    <ul class="footer-links">
+                        <li><a href="login.html">Client Sign In</a></li>
+                        <li><a href="signup.html">Create Account</a></li>
+                        <li><a href="home.html#about">Our Story</a></li>
+                        <li><a href="home.html#faq">FAQ & Support</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="footer-title">Studio Location</h3>
+                    <div class="footer-contact-item">
+                        <span>📍</span>
+                        <span>AutoDrive Studio, Chandigarh Road, Rajpura, Punjab</span>
+                    </div>
+                    <div class="footer-contact-item">
+                        <span>📞</span>
+                        <span>+91 98765 43210</span>
+                    </div>
+                    <div class="footer-contact-item">
+                        <span>✉️</span>
+                        <span>concierge@autodrive.com</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 AutoDrive Luxury Automotive. All rights reserved.</p>
+                <div class="footer-bottom-links">
+                    <a href="purchase.html">Back to Top &uarr;</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="js/navbar-account.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/favorite-cars.js"></script>
+</body>
+</html>

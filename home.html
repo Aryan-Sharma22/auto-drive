@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AutoDrive - Luxury Performance Automotive Showroom. Discover, compare, rent, purchase, and test-drive world-class exotic and sports vehicles.">
+    <title>AutoDrive | Luxury Performance Showroom</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/home.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/favorite-cars.css">
+    <link rel="stylesheet" href="css/cart.css">
+    <script src="js/theme.js" defer></script>
+</head>
+<body class="home-page">
+    <input type="checkbox" id="theme-toggle" class="theme-checkbox" aria-label="Toggle light and dark color themes">
+    <header class="navbar" id="navbar">
+        <nav class="nav-container" aria-label="Main Navigation">
+            <a href="home.html" class="logo" aria-label="AutoDrive Home">
+                Auto<span>Drive</span>
+            </a>
+            <input type="checkbox" id="menu-toggle" class="nav-checkbox" aria-label="Toggle mobile menu drawer">
+            <ul class="nav-menu">
+                <li><a href="home.html" class="active">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="cars.html">Collection</a></li>
+                <li><a href="rent.html">Rent</a></li>
+                <li><a href="purchase.html">Purchase</a></li>
+                <li><a href="test-drive.html">Test Drive</a></li>
+            </ul>
+            <div class="nav-controls">
+                <a class="navbar-cart-link" href="cart.html" aria-label="Shopping cart">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                    <span class="cart-count" data-cart-count hidden>0</span>
+                </a>
+                <div class="nav-auth">
+                    <a href="login.html" class="btn-auth-link" id="nav-login">Login</a>
+
+<a href="signup.html" class="btn-auth-cta" id="nav-signup">Sign Up</a>
+<div id="nav-account" hidden>
+    <button
+        id="account-btn"
+        type="button"
+        aria-label="Open account menu"
+        aria-expanded="false"
+    >
+        <span id="account-initial">U</span>
+    </button>
+
+    <div id="account-dropdown" hidden>
+        <p id="account-name"></p>
+
+        <a href="profile.html">View Profile</a>
+        <a href="profile.html#change-profile">Change Profile</a>
+        <a href="favorite-cars.html">Favorite Cars</a>
+
+        <button id="logout-btn" type="button">Logout</button>
+    </div>
+</div>
+
+                </div>
+                <label for="theme-toggle" class="theme-toggle-label" title="Switch Theme (Dark / Light)">
+                    <span class="toggle-pill">
+                        <span class="icon">🌙</span>
+                        <span class="icon">☀️</span>
+                        <span class="thumb"></span>
+                    </span>
+                </label>
+                <label for="menu-toggle" class="nav-toggle-label" aria-label="Open Navigation Menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </label>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+    <section class="hero" id="home">
+        <div class="hero-media">
+            <img
+                src="images/real.png"
+                alt="Luxury Porsche sports car on a mountain road"
+                fetchpriority="high"
+            >
+        </div>
+        <div class="hero-overlay"></div>
+        <div class="container hero-container">
+            <div class="hero-content">
+                <span class="hero-kicker">
+                    WELCOME TO <span>AUTODRIVE</span>
+                </span>
+                <h1 class="hero-title">
+                    Experience.
+                    <br>
+                    Explore.
+                    <br>
+                    <span class="title-accent">Drive.</span>
+                </h1>
+                <div class="hero-line"></div>
+                <p class="hero-desc">
+                    Discover elite performance.<br>
+                    Where luxury meets horsepower.
+                </p>
+                <div class="hero-actions">
+                    <a href="cars.html" class="btn btn-primary hero-btn">
+                        Explore Collection
+                        <span>→</span>
+                    </a>
+                    <a href="test-drive.html" class="btn btn-glass hero-btn">
+                        Book a Test Drive
+                        <span>→</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+        <!--BRAND STRIP-->
+        <section class="brand-strip" aria-label="Showroom Brands">
+            <div class="container">
+                <div class="brand-grid">
+                    <div class="brand-item">PORSCHE</div>
+                    <div class="brand-item">TESLA</div>
+                    <div class="brand-item">LAMBORGHINI</div>
+                    <div class="brand-item">MERCEDES-AMG</div>
+                    <div class="brand-item">BMW M</div>
+                    <div class="brand-item">AUDI SPORT</div>
+                </div>
+            </div>
+        </section>
+        <!--ABOUT AUTODRIVE-->
+        <section class="section" id="about">
+            <div class="container">
+                <div class="section-header centered">
+                    <span class="section-kicker">About AutoDrive</span>
+                    <h2 class="section-title">More than a showroom.</h2>
+                    <p class="section-desc centered">
+                        AutoDrive bridges the gap between automotive aspiration and reality. We empower enthusiasts and collectors to explore exhaustive technical specifications, arrange tailored rentals, schedule private test drives, and initiate verified vehicle purchases.
+                    </p>
+                </div>
+
+                <div class="grid-3">
+                    <article class="card">
+                        <span class="card-number">01</span>
+                        <h3 class="card-title">Curated Collection</h3>
+                        <p class="card-text">
+                            Every sports car and grand tourer in our catalog undergoes rigorous multi-point mechanical and aesthetic certification before joining our showroom.
+                        </p>
+                    </article>
+
+                    <article class="card">
+                        <span class="card-number">02</span>
+                        <h3 class="card-title">Transparent Information</h3>
+                        <p class="card-text">
+                            No obscure metrics or sales ambiguity. We provide comprehensive performance figures, powertrain details, track dynamics, and pricing frameworks.
+                        </p>
+                    </article>
+
+                    <article class="card">
+                        <span class="card-number">03</span>
+                        <h3 class="card-title">Personalised Experience</h3>
+                        <p class="card-text">
+                            Whether booking an exclusive weekend getaway rental or acquiring a permanent performance machine, our automotive specialists cater to your exacting preferences.
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
+        <!--STATISTICS SECTION-->
+        <section class="section-sm section-dark-band" aria-label="Key Statistics">
+            <div class="container">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span class="stat-number">50+</span>
+                        <span class="stat-label">Premium Vehicles</span>
+                        <p class="stat-subtext">Certified exotic & sports models</p>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">6</span>
+                        <span class="stat-label">Luxury Brands</span>
+                        <p class="stat-subtext">Industry-defining manufacturers</p>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">24/7</span>
+                        <span class="stat-label">Digital Access</span>
+                        <p class="stat-subtext">Instant booking & spec comparisons</p>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">100%</span>
+                        <span class="stat-label">Customer Focus</span>
+                        <p class="stat-subtext">Dedicated concierge assistance</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!--FEATURED CARS COLLECTION-->
+        <section class="section" id="featured-cars">
+            <div class="container">
+                <div class="section-header centered">
+                    <span class="section-kicker">Showroom Highlights</span>
+                    <h2 class="section-title">Featured Fleet</h2>
+                    <p class="section-desc centered">
+                        Explore our world-class line-up. Every vehicle is available for detailed inspection, short-term luxury rental, or ownership consultation.
+                    </p>
+                </div>
+
+                <div class="grid-3">
+                    <!-- 1. Porsche 911 Carrera -->
+                    <article class="car-card">
+                        <div class="car-card-media">
+                            <img src="images/porsche911.png" alt="Porsche 911 Carrera" loading="lazy">
+                            <span class="car-card-brand">Porsche</span>
+                            <span class="car-card-price-tag">$122,000</span>
+                        </div>
+                        <div class="car-card-body">
+                            <span class="car-card-type">Iconic Sports Coupe</span>
+                            <h3 class="car-card-title">Porsche 911 Carrera</h3>
+                            <div class="car-card-specs">
+                                <div class="spec-pill">
+                                    <span class="spec-pill-label">Power</span>
+                                    <span class="spec-pill-val">379 HP</span>
+                                </div>
+                                <div class="spec-pill">
+                                    <span class="spec-pill-label">Fuel</span>
+                                    <span class="spec-pill-val">Petrol</span>
+                                </div>
+                                <div class="spec-pill">
+                                    <span class="spec-pill-label">Top Speed</span>
+                                    <span class="spec-pill-val">182 mph</span>
+                                </div>
+                            </div>
+                            <div class="car-card-actions">
+                                <a href="car-details.html" class="btn btn-outline btn-sm">Details</a>
+                                <a href="test-drive.html" class="btn btn-primary btn-sm">Test Drive</a>
+                            </div>
+                            <div class="car-card-links">
+                                <a href="rent.html">Rent from $750/day</a>
+                                <a href="purchase.html">Purchase Info &rarr;</a>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="car-card">
+                        <div class="car-card-media">
+                            <img src="images/teslas.webp" alt="Tesla Model S Plaid" loading="lazy">
+                            <span class="car-card-brand">Tesla</span>
+                            <span class="car-card-price-tag">$89,990</span>
+                        </div>
+                        <div class="car-card-body">
+                            <span class="car-card-type">Tri-Motor Electric Super Sedan</span>
+                            <h3 class="car-card-title">Tesla Model S Plaid</h3>
+                            <div class="car-card-specs">
+                                <div class="spec-pill">
+                                    <span class="spec-pill-label">Power</span>
+                                    <span class="spec-pill-val">1,020 HP</span>
+                                </div>
+                                <div class="spec-pill">
+                                    <span class="spec-pill-label">Fuel</span>
+                                    <span class="spec-pill-val">Electric</span>
+                                </div>
+                                <div class="spec-pill">
+                                    <span class="spec-pill-label">Top Speed</span>
+                                    <span class="spec-pill-val">200 mph</span>
+                                </div>
+                            </div>
+                            <div class="car-card-actions">
+                                <a href="car-details.html" class="btn btn-outline btn-sm">Details</a>
+                                <a href="test-drive.html" class="btn btn-primary btn-sm">Test Drive</a>
+                            </div>
+                            <div class="car-card-links">
+                                <a href="rent.html">Rent from $650/day</a>
+                                <a href="purchase.html">Purchase Info &rarr;</a>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="car-card">
+                        <div class="car-card-media">
+                            <img src="images/lamborghini.jpg" alt="Lamborghini Huracán" loading="lazy">
+                            <span class="car-card-brand">Lamborghini</span>
+                            <span class="car-card-price-tag">$249,865</span>
+                        </div>
+                        <div class="car-card-body">
+                            <span class="car-card-type">Naturally Aspirated V10 Supercar</span>
+                            <h3 class="car-card-title">Lamborghini Huracán</h3>
+                            <div class="car-card-specs">
+                                <div class="spec-pill">
+                                    <span class="spec-pill-label">Power</span>
+                                    <span class="spec-pill-val">631 HP</span>
+                                </div>
+                                <div class="spec-pill">
+                                    <span class="spec-pill-label">Fuel</span>
+                                    <span class="spec-pill-val">Petrol</span>
+                                </div>
+                                <div class="spec-pill">
+                                    <span class="spec-pill-label">Top Speed</span>
+                                    <span class="spec-pill-val">202 mph</span>
+                                </div>
+                            </div>
+                            <div class="car-card-actions">
+                                <a href="car-details.html" class="btn btn-outline btn-sm">Details</a>
+                                <a href="test-drive.html" class="btn btn-primary btn-sm">Test Drive</a>
+                            </div>
+                            <div class="car-card-links">
+                                <a href="rent.html">Rent from $1,400/day</a>
+                                <a href="purchase.html">Purchase Info &rarr;</a>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="car-card">
+                        <div class="car-card-media">
+                            <img src="images/audir8.jpg" alt="Audi R8 V10 Performance" loading="lazy">
+                            <span class="car-card-brand">Audi</span>
+                            <span class="car-card-price-tag">$158,600</span>
+                        </div>
+                        <div class="car-card-body">
+                            <span class="car-card-type">Mid-Engine Exotic Coupe</span>
+                            <h3 class="car-card-title">Audi R8 V10 Performance</h3>
+                            <div class="car-card-specs">
+                                <div class="spec-pill">
+                                    <span class="spec-pill-label">Power</span>
+                                    <span class="spec-pill-val">602 HP</span>
+                                </div>
+                                <div class="spec-pill">
+                                    <span class="spec-pill-label">Fuel</span>
+                                    <span class="spec-pill-val">Petrol</span>
+                                </div>
+                                <div class="spec-pill">
+                                    <span class="spec-pill-label">Top Speed</span>
+                                    <span class="spec-pill-val">205 mph</span>
+                                </div>
+                            </div>
+                            <div class="car-card-actions">
+                                <a href="car-details.html" class="btn btn-outline btn-sm">Details</a>
+                                <a href="test-drive.html" class="btn btn-primary btn-sm">Test Drive</a>
+                            </div>
+                            <div class="car-card-links">
+                                <a href="rent.html">Rent from $950/day</a>
+                                <a href="purchase.html">Purchase Info &rarr;</a>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="car-card">
+                        <div class="car-card-media">
+                            <img src="images/bmw.jpg" alt="BMW i8 Roadster" loading="lazy">
+                            <span class="car-card-brand">BMW</span>
+                            <span class="car-card-price-tag">$147,500</span>
+                        </div>
+                        <div class="car-card-body">
+                            <span class="car-card-type">Hybrid Performance Roadster</span>
+                            <h3 class="car-card-title">BMW i8 Roadster</h3>
+                            <div class="car-card-specs">
+                                <div class="spec-pill">
+                                    <span class="spec-pill-label">Power</span>
+                                    <span class="spec-pill-val">369 HP</span>
+                                </div>
+                                <div class="spec-pill">
+                                    <span class="spec-pill-label">Fuel</span>
+                                    <span class="spec-pill-val">Hybrid</span>
+                                </div>
+                                <div class="spec-pill">
+                                    <span class="spec-pill-label">Top Speed</span>
+                                    <span class="spec-pill-val">155 mph</span>
+                                </div>
+                            </div>
+                            <div class="car-card-actions">
+                                <a href="car-details.html" class="btn btn-outline btn-sm">Details</a>
+                                <a href="test-drive.html" class="btn btn-primary btn-sm">Test Drive</a>
+                            </div>
+                            <div class="car-card-links">
+                                <a href="rent.html">Rent from $800/day</a>
+                                <a href="purchase.html">Purchase Info &rarr;</a>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="car-card">
+                        <div class="car-card-media">
+                            <img src="images/mercedes.jpg" alt="Mercedes-AMG GT Black Series" loading="lazy">
+                            <span class="car-card-brand">Mercedes</span>
+                            <span class="car-card-price-tag">$325,000</span>
+                        </div>
+                        <div class="car-card-body">
+                            <span class="car-card-type">Track-Bred Biturbo V8</span>
+                            <h3 class="car-card-title">Mercedes-AMG GT</h3>
+                            <div class="car-card-specs">
+                                <div class="spec-pill">
+                                    <span class="spec-pill-label">Power</span>
+                                    <span class="spec-pill-val">720 HP</span>
+                                </div>
+                                <div class="spec-pill">
+                                    <span class="spec-pill-label">Fuel</span>
+                                    <span class="spec-pill-val">Petrol</span>
+                                </div>
+                                <div class="spec-pill">
+                                    <span class="spec-pill-label">Top Speed</span>
+                                    <span class="spec-pill-val">202 mph</span>
+                                </div>
+                            </div>
+                            <div class="car-card-actions">
+                                <a href="car-details.html" class="btn btn-outline btn-sm">Details</a>
+                                <a href="test-drive.html" class="btn btn-primary btn-sm">Test Drive</a>
+                            </div>
+                            <div class="car-card-links">
+                                <a href="rent.html">Rent from $1,650/day</a>
+                                <a href="purchase.html">Purchase Info &rarr;</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <div style="text-align: center; margin-top: 3rem;">
+                    <a href="cars.html" class="btn btn-primary">View Complete Inventory (6 Models) &rarr;</a>
+                </div>
+            </div>
+        </section>
+        <section class="section section-dark-band" id="compare">
+            <div class="container">
+                <div class="section-header centered">
+                    <span class="section-kicker">Engineering Benchmark</span>
+                    <h2 class="section-title">Head-to-Head Comparison</h2>
+                    <p class="section-desc centered">
+                        Analyze direct metrics across distinct powertrain philosophies: rear-engine flat-six, tri-motor electric torque, and atmospheric V10 crescendo.
+                    </p>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="compare-table" aria-label="Car Comparison Matrix">
+                        <thead>
+                            <tr>
+                                <th>Specification</th>
+                                <th>Porsche 911 Carrera</th>
+                                <th class="highlight-col">Tesla Model S Plaid</th>
+                                <th>Lamborghini Huracán</th>
+                                <th>Mercedes-AMG GT</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Powertrain Type</strong></td>
+                                <td>3.0L Twin-Turbo Flat-6</td>
+                                <td>Tri-Motor All-Electric</td>
+                                <td>5.2L Naturally Aspirated V10</td>
+                                <td>4.0L V8 Biturbo</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Horsepower</strong></td>
+                                <td>379 HP</td>
+                                <td><strong>1,020 HP</strong></td>
+                                <td>631 HP</td>
+                                <td>720 HP</td>
+                            </tr>
+                            <tr>
+                                <td><strong>0–60 mph Acceleration</strong></td>
+                                <td>4.0 seconds</td>
+                                <td><strong>1.99 seconds</strong></td>
+                                <td>2.8 seconds</td>
+                                <td>3.1 seconds</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Top Speed</strong></td>
+                                <td>182 mph</td>
+                                <td>200 mph</td>
+                                <td><strong>202 mph</strong></td>
+                                <td><strong>202 mph</strong></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Drivetrain</strong></td>
+                                <td>Rear-Wheel Drive</td>
+                                <td>All-Wheel Drive</td>
+                                <td>All-Wheel Drive</td>
+                                <td>Rear-Wheel Drive</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Starting Price</strong></td>
+                                <td>$122,000</td>
+                                <td>$89,990</td>
+                                <td>$249,865</td>
+                                <td>$325,000</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+        <section class="section" id="gallery">
+            <div class="container">
+                <div class="section-header centered">
+                    <span class="section-kicker">Showroom Atmosphere</span>
+                    <h2 class="section-title">Design & Presence</h2>
+                    <p class="section-desc centered">
+                        A glimpse inside our studio collection. Built with pure CSS scroll-snapping for fluid mobile swipe and desktop drag navigation.
+                    </p>
+                </div>
+
+                <div class="gallery-slider-wrap">
+                    <div class="gallery-slider">
+                        <div class="gallery-slide">
+                            <div class="gallery-slide-img">
+                                <img src="images/porsche911.png" alt="Porsche 911 Details" loading="lazy">
+                            </div>
+                            <div class="gallery-slide-caption">
+                                <h4>Porsche 911 Heritage</h4>
+                                <p>Timeless rear-engine silhouette refined over six decades.</p>
+                            </div>
+                        </div>
+
+                        <div class="gallery-slide">
+                            <div class="gallery-slide-img">
+                                <img src="images/teslas.webp" alt="Tesla Model S Aerodynamics" loading="lazy">
+                            </div>
+                            <div class="gallery-slide-caption">
+                                <h4>Tesla Tri-Motor Tech</h4>
+                                <p>Sub-2-second hypercar acceleration in an executive package.</p>
+                            </div>
+                        </div>
+
+                        <div class="gallery-slide">
+                            <div class="gallery-slide-img">
+                                <img src="images/lamborghini.jpg" alt="Lamborghini Huracan Italian Craft" loading="lazy">
+                            </div>
+                            <div class="gallery-slide-caption">
+                                <h4>Sant'Agata Masterpiece</h4>
+                                <p>Unadulterated Italian drama and sharp aerodynamic edges.</p>
+                            </div>
+                        </div>
+
+                        <div class="gallery-slide">
+                            <div class="gallery-slide-img">
+                                <img src="images/mercedes.jpg" alt="Mercedes AMG Presence" loading="lazy">
+                            </div>
+                            <div class="gallery-slide-caption">
+                                <h4>Affalterbach Precision</h4>
+                                <p>Aggressive front splitter and track-dominant rear wing.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="section section-dark-band" id="why-us">
+            <div class="container">
+                <div class="section-header centered">
+                    <span class="section-kicker">The AutoDrive Advantage</span>
+                    <h2 class="section-title">Why AutoDrive</h2>
+                    <p class="section-desc centered">
+                        We have reimagined the luxury automotive discovery process from the ground up.
+                    </p>
+                </div>
+
+                <div class="grid-4">
+                    <div class="card">
+                        <span class="card-number">01</span>
+                        <h3 class="card-title">Curated Collection</h3>
+                        <p class="card-text">Carefully selected performance and luxury vehicles meeting our uncompromising criteria.</p>
+                    </div>
+
+                    <div class="card">
+                        <span class="card-number">02</span>
+                        <h3 class="card-title">Private Test Drives</h3>
+                        <p class="card-text">Experience your preferred vehicle on curated routes before making a final decision.</p>
+                    </div>
+
+                    <div class="card">
+                        <span class="card-number">03</span>
+                        <h3 class="card-title">Flexible Options</h3>
+                        <p class="card-text">Rent for special occasions, purchase outright, or explore bespoke finance terms.</p>
+                    </div>
+
+                    <div class="card">
+                        <span class="card-number">04</span>
+                        <h3 class="card-title">Premium Support</h3>
+                        <p class="card-text">Clear, honest information and dedicated automotive consultants throughout your journey.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="section" id="reviews">
+            <div class="container">
+                <div class="section-header centered">
+                    <span class="section-kicker">Client Perspectives</span>
+                    <h2 class="section-title">Showroom Feedback</h2>
+                    <p class="section-desc centered">
+                        Verified student project demonstration testimonials showcasing client satisfaction.
+                    </p>
+                </div>
+
+                <div class="grid-3">
+                    <div class="testimonial-card">
+                        <div>
+                            <div class="testimonial-rating">★★★★★</div>
+                            <p class="testimonial-quote">
+                                "AutoDrive makes comparing premium cars incredibly simple. The technical depth and side-by-side data make high-end car shopping effortless."
+                            </p>
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="testimonial-avatar">RS</div>
+                            <div>
+                                <h4 class="testimonial-name">Rahul Sharma</h4>
+                                <span class="testimonial-role">Porsche 911 Enthusiast</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div>
+                            <div class="testimonial-rating">★★★★★</div>
+                            <p class="testimonial-quote">
+                                "Beautiful presentation and all the important specifications are easy to find. The rental process for the weekend was completely hassle-free."
+                            </p>
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="testimonial-avatar">PP</div>
+                            <div>
+                                <h4 class="testimonial-name">Priya Patel</h4>
+                                <span class="testimonial-role">Executive Member</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div>
+                            <div class="testimonial-rating">★★★★★</div>
+                            <p class="testimonial-quote">
+                                "The test-drive experience section makes the website feel like a real showroom. Scheduling my track-day briefing was smooth and transparent."
+                            </p>
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="testimonial-avatar">AK</div>
+                            <div>
+                                <h4 class="testimonial-name">Aman Kapoor</h4>
+                                <span class="testimonial-role">Automotive Collector</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="section section-dark-band" id="faq">
+            <div class="container">
+                <div class="section-header centered">
+                    <span class="section-kicker">Common Inquiries</span>
+                    <h2 class="section-title">Frequently Asked Questions</h2>
+                    <p class="section-desc centered">
+                        Find answers to common questions regarding vehicle reservations, test drives, and showroom policies.
+                    </p>
+                </div>
+
+                <div class="faq-list">
+                    <details class="faq-item" name="faq-group">
+                        <summary>
+                            <span>Can I book a private test drive?</span>
+                            <span class="faq-icon">+</span>
+                        </summary>
+                        <div class="faq-answer">
+                            Yes. Private test drives can be scheduled through our <a href="test-drive.html" style="color: var(--primary); font-weight: 700;">Test Drive booking page</a>. An automotive specialist will confirm your selected vehicle, preferred date, and route orientation.
+                        </div>
+                    </details>
+
+                    <details class="faq-item" name="faq-group">
+                        <summary>
+                            <span>Can I rent a car for a weekend or corporate event?</span>
+                            <span class="faq-icon">+</span>
+                        </summary>
+                        <div class="faq-answer">
+                            Absolutely. We provide flexible daily and weekend rental packages with fully comprehensive insurance and complimentary doorstep delivery. Visit our <a href="rent.html" style="color: var(--primary); font-weight: 700;">Rental Section</a> for rates.
+                        </div>
+                    </details>
+
+                    <details class="faq-item" name="faq-group">
+                        <summary>
+                            <span>Can I request purchase and financing information?</span>
+                            <span class="faq-icon">+</span>
+                        </summary>
+                        <div class="faq-answer">
+                            Yes. You can explore available inventory, estimate monthly lease or finance structures, and submit purchase requests directly on our <a href="purchase.html" style="color: var(--primary); font-weight: 700;">Purchase page</a>.
+                        </div>
+                    </details>
+
+                    <details class="faq-item" name="faq-group">
+                        <summary>
+                            <span>Are all vehicles available for immediate delivery?</span>
+                            <span class="faq-icon">+</span>
+                        </summary>
+                        <div class="faq-answer">
+                            All showroom inventory labeled "Verified In Showroom" is ready for immediate handover or shipment. Custom allocation builds are subject to manufacturer lead times.
+                        </div>
+                    </details>
+
+                    <details class="faq-item" name="faq-group">
+                        <summary>
+                            <span>Do I need an account to browse the vehicles?</span>
+                            <span class="faq-icon">+</span>
+                        </summary>
+                        <div class="faq-answer">
+                            No account is required to explore specs, compare models, or browse our fleet. Creating a free account enables saved preferences and faster enquiry submissions.
+                        </div>
+                    </details>
+
+                    <details class="faq-item" name="faq-group">
+                        <summary>
+                            <span>Is online payment processed through this website?</span>
+                            <span class="faq-icon">+</span>
+                        </summary>
+                        <div class="faq-answer">
+                            This website serves as a frontend educational demonstration and showroom discovery portal. No real financial transactions or live card charges occur online; inquiries are handled privately at our studio.
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </section>
+        <section class="section" id="contact">
+            <div class="container">
+                <div class="contact-grid">
+                    <div class="contact-card-info">
+                        <span class="section-kicker">Visit Our Studio</span>
+                        <h2 class="section-title">Get in Touch</h2>
+                        <p class="card-text">
+                            Our showroom consultants are available daily to answer technical questions, arrange private consultations, and prepare vehicles for viewing.
+                        </p>
+
+                        <div class="contact-detail-box">
+                            <div class="contact-item">
+                                <div class="contact-icon-pill">📍</div>
+                                <div class="contact-item-text">
+                                    <strong>Studio Address</strong>
+                                    <p>AutoDrive Studio, Chandigarh Road, Rajpura, Punjab 140401</p>
+                                </div>
+                            </div>
+
+                            <div class="contact-item">
+                                <div class="contact-icon-pill">📞</div>
+                                <div class="contact-item-text">
+                                    <strong>Phone Consultation</strong>
+                                    <p><a href="tel:+919876543210">+91 98765 43210</a></p>
+                                </div>
+                            </div>
+
+                            <div class="contact-item">
+                                <div class="contact-icon-pill">✉️</div>
+                                <div class="contact-item-text">
+                                    <strong>Direct Email</strong>
+                                    <p><a href="mailto:concierge@autodrive.com">concierge@autodrive.com</a></p>
+                                </div>
+                            </div>
+
+                            <div class="contact-item">
+                                <div class="contact-icon-pill">⏱️</div>
+                                <div class="contact-item-text">
+                                    <strong>Showroom Hours</strong>
+                                    <p>Monday – Sunday: 10:00 AM – 8:00 PM</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-card">
+                        <div class="demo-badge-banner">
+                            <span>ℹ️</span>
+                            <div><strong>Showroom Demo:</strong> Submitting this form sends an enquiry to our demonstration team.</div>
+                        </div>
+
+                        <form action="home.html#contact" method="GET">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="contact-name">Full Name *</label>
+                                    <input type="text" id="contact-name" class="form-control" name="name" placeholder="e.g. Aryan Sharma" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="contact-email">Email Address *</label>
+                                    <input type="email" id="contact-email" class="form-control" name="email" placeholder="e.g. aryan@example.com" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="contact-interest">Area of Interest</label>
+                                <select id="contact-interest" class="form-control" name="interest">
+                                    <option value="test-drive">Private Test Drive</option>
+                                    <option value="rental">Luxury Rental</option>
+                                    <option value="purchase">Vehicle Purchase</option>
+                                    <option value="general">General Inquiries</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="contact-message">Your Message *</label>
+                                <textarea id="contact-message" class="form-control" name="message" placeholder="Specify vehicle model or requirements..." required></textarea>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-block">Send Showroom Message &rarr;</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="home.html" class="logo">Auto<span>Drive</span></a>
+                    <p>
+                        A premier digital showroom delivering precision automotive insights, luxury car rentals, and private acquisition support.
+                    </p>
+                </div>
+
+                <div>
+                    <h3 class="footer-title">Showroom</h3>
+                    <ul class="footer-links">
+                        <li><a href="cars.html">All Vehicles</a></li>
+                        <li><a href="car-details.html">Porsche 911 Carrera</a></li>
+                        <li><a href="rent.html">Luxury Rental Fleet</a></li>
+                        <li><a href="purchase.html">Purchase & Finance</a></li>
+                        <li><a href="test-drive.html">Book Test Drive</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="footer-title">Account</h3>
+                    <ul class="footer-links">
+                        <li><a href="login.html">Client Sign In</a></li>
+                        <li><a href="signup.html">Create Account</a></li>
+                        <li><a href="home.html#about">Our Story</a></li>
+                        <li><a href="home.html#faq">FAQ & Support</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="footer-title">Studio Location</h3>
+                    <div class="footer-contact-item">
+                        <span>📍</span>
+                        <span>AutoDrive Studio, Chandigarh Road, Rajpura, Punjab</span>
+                    </div>
+                    <div class="footer-contact-item">
+                        <span>📞</span>
+                        <span>+91 98765 43210</span>
+                    </div>
+                    <div class="footer-contact-item">
+                        <span>✉️</span>
+                        <span>rajpura@autodrive.com</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 AutoDrive Luxury Automotive. Academic paired frontend project crafted with pure HTML5 & CSS3.</p>
+                <div class="footer-bottom-links">
+                    <a href="home.html#home">Back to Top &uarr;</a>
+                    <a href="home.html#about">Privacy & Terms</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="js/navbar-account.js"></script>
+    <script src="js/favorite-cars.js"></script>
+    <script src="js/cart.js"></script>
+</body>
+</html>
