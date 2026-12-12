@@ -1,0 +1,1388 @@
+
+/* ==========================================================================
+   AutoDrive Luxury Automotive Showroom - Master Stylesheet
+   Pure HTML5 & CSS3 Architecture (Zero JavaScript / Zero Frameworks)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. CSS Custom Properties / Theme Tokens
+   -------------------------------------------------------------------------- */
+:root {
+    --bg: #0A0D14;
+    --bg-alt: #101522;
+    --bg-surface: #151C2C;
+    --bg-footer: #07090E;
+    --primary: #E11D48;
+    --primary-hover: #BE123C;
+    --primary-glow: rgba(225, 29, 72, 0.25);
+    --card: #121826;
+    --card-hover: #192235;
+    --text: #F8FAFC;
+    --text-muted: #94A3B8;
+    --text-subtle: #64748B;
+    --border: rgba(255, 255, 255, 0.1);
+    --border-hover: rgba(225, 29, 72, 0.5);
+    --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.45);
+    --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.6);
+    --glass-bg: rgba(18, 24, 38, 0.75);
+    --glass-border: rgba(255, 255, 255, 0.12);
+
+    --hero-overlay-1: rgba(10, 13, 20, 0.95);
+    --hero-overlay-2: rgba(10, 13, 20, 0.7);
+    --hero-overlay-3: rgba(10, 13, 20, 0.15);
+    --hero-img-opacity: 0.85;
+    --hero-img-filter: brightness(0.95) contrast(1.05);
+
+    --font-heading: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-body: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+    --radius-sm: 6px;
+    --radius: 10px;
+    --radius-lg: 16px;
+    --radius-full: 9999px;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Light Theme Variables */
+body:has(#theme-toggle:checked) {
+    --bg: #F8FAFC;
+    --bg-alt: #EEF2F6;
+    --bg-surface: #E2E8F0;
+    --bg-footer: #0F172A;
+    --primary: #E11D48;
+    --primary-hover: #BE123C;
+    --primary-glow: rgba(225, 29, 72, 0.15);
+    --card: #FFFFFF;
+    --card-hover: #FFFFFF;
+    --text: #0F172A;
+    --text-muted: #475569;
+    --text-subtle: #94A3B8;
+    --border: rgba(15, 23, 42, 0.1);
+    --border-hover: rgba(225, 29, 72, 0.4);
+    --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.05);
+    --shadow-md: 0 12px 30px rgba(15, 23, 42, 0.08);
+    --shadow-lg: 0 20px 50px rgba(15, 23, 42, 0.12);
+    --glass-bg: rgba(255, 255, 255, 0.85);
+    --glass-border: rgba(15, 23, 42, 0.12);
+
+    --hero-overlay-1: rgba(248, 250, 252, 0.95);
+    --hero-overlay-2: rgba(248, 250, 252, 0.65);
+    --hero-overlay-3: rgba(248, 250, 252, 0.1);
+    --hero-img-opacity: 0.95;
+    --hero-img-filter: brightness(1.02) contrast(1.02);
+}
+
+/* --------------------------------------------------------------------------
+   2. Reset & Global Styles
+   -------------------------------------------------------------------------- */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.6;
+    overflow-x: hidden;
+    transition: background-color 0.4s ease, color 0.4s ease;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1 0 auto;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+ul {
+    list-style: none;
+}
+
+button, input, select, textarea {
+    font-family: inherit;
+    font-size: inherit;
+    color: inherit;
+}
+
+:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+}
+
+/* --------------------------------------------------------------------------
+   3. Layout Utilities
+   -------------------------------------------------------------------------- */
+.container {
+    width: min(1200px, 92%);
+    margin-inline: auto;
+}
+
+.container-narrow {
+    width: min(840px, 92%);
+    margin-inline: auto;
+}
+
+.section {
+    padding: 5rem 0;
+}
+
+.section-sm {
+    padding: 3rem 0;
+}
+
+.section-dark-band {
+    background-color: var(--bg-alt);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    transition: background-color 0.4s ease, border-color 0.4s ease;
+}
+
+.section-header {
+    margin-bottom: 2.5rem;
+}
+
+.section-header.centered {
+    text-align: center;
+    max-width: 700px;
+    margin-inline: auto;
+}
+
+.section-kicker {
+    color: var(--primary);
+    font-family: var(--font-heading);
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+    display: inline-block;
+}
+
+.section-title {
+    font-family: var(--font-heading);
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    font-weight: 800;
+    line-height: 1.2;
+    color: var(--text);
+    margin-bottom: 0.8rem;
+}
+
+.section-desc {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+    max-width: 640px;
+}
+
+.section-desc.centered {
+    margin-inline: auto;
+}
+
+/* --------------------------------------------------------------------------
+   4. Header & Navigation
+   -------------------------------------------------------------------------- */
+.theme-checkbox {
+    display: none;
+}
+
+.nav-checkbox {
+    display: none;
+}
+
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    transition: background 0.4s ease, border-color 0.4s ease;
+}
+
+.nav-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 76px;
+    width: min(1200px, 92%);
+    margin-inline: auto;
+    position: relative;
+}
+
+.logo {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+}
+
+.logo span {
+    color: var(--primary);
+}
+
+/* Desktop Nav Menu */
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.nav-menu a {
+    padding: 0.55rem 0.95rem;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    border-radius: var(--radius-sm);
+    transition: var(--transition);
+}
+
+.nav-menu a:hover,
+.nav-menu a.active {
+    color: var(--text);
+    background-color: rgba(225, 29, 72, 0.08);
+}
+
+.nav-menu a.active {
+    color: var(--primary);
+}
+
+/* Nav Controls */
+.nav-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.nav-auth {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.nav-auth .btn-auth-link {
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 0.5rem 0.85rem;
+    color: var(--text-muted);
+}
+
+.nav-auth .btn-auth-link:hover {
+    color: var(--text);
+}
+
+.nav-auth .btn-auth-cta {
+    background-color: var(--primary);
+    color: #FFFFFF;
+    font-size: 0.88rem;
+    font-weight: 700;
+    padding: 0.5rem 1.1rem;
+    border-radius: var(--radius-sm);
+    box-shadow: 0 4px 14px var(--primary-glow);
+}
+
+.nav-auth .btn-auth-cta:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-2px);
+}
+
+/* Theme Toggle */
+.theme-toggle-label {
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    position: relative;
+    user-select: none;
+}
+
+.toggle-pill {
+    width: 58px;
+    height: 30px;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 6px;
+    position: relative;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.15);
+    transition: var(--transition);
+}
+
+.toggle-pill .icon {
+    font-size: 0.82rem;
+    line-height: 1;
+    z-index: 1;
+}
+
+.toggle-pill .thumb {
+    position: absolute;
+    top: 3px;
+    left: 4px;
+    width: 22px;
+    height: 22px;
+    background-color: var(--primary);
+    border-radius: 50%;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+}
+
+body:has(#theme-toggle:checked) .toggle-pill .thumb {
+    transform: translateX(26px);
+}
+
+/* Hamburger Toggle */
+.nav-toggle-label {
+    display: none;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--bg-surface);
+    cursor: pointer;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    z-index: 1001;
+    transition: var(--transition);
+}
+
+.nav-toggle-label span {
+    display: block;
+    width: 20px;
+    height: 2px;
+    background-color: var(--text);
+    border-radius: 2px;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.nav-checkbox:checked ~ .nav-container .nav-controls .nav-toggle-label span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+
+.nav-checkbox:checked ~ .nav-container .nav-controls .nav-toggle-label span:nth-child(2) {
+    opacity: 0;
+}
+
+.nav-checkbox:checked ~ .nav-container .nav-controls .nav-toggle-label span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+/* --------------------------------------------------------------------------
+   5. Buttons & Badges
+   -------------------------------------------------------------------------- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.4rem;
+    font-family: var(--font-heading);
+    font-size: 0.92rem;
+    font-weight: 700;
+    line-height: 1;
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
+    cursor: pointer;
+    text-align: center;
+    transition: var(--transition);
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn-primary {
+    background-color: var(--primary);
+    color: #FFFFFF;
+    box-shadow: 0 6px 18px var(--primary-glow);
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+    box-shadow: 0 8px 24px var(--primary-glow);
+    color: #FFFFFF;
+}
+
+.btn-outline {
+    background-color: transparent;
+    border-color: var(--border);
+    color: var(--text);
+}
+
+.btn-outline:hover {
+    border-color: var(--primary);
+    background-color: rgba(225, 29, 72, 0.08);
+    color: var(--primary);
+}
+
+.btn-glass {
+    background: var(--glass-bg);
+    border-color: var(--glass-border);
+    color: var(--text);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.btn-glass:hover {
+    border-color: var(--text);
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.btn-sm {
+    padding: 0.5rem 0.9rem;
+    font-size: 0.82rem;
+}
+
+.btn-block {
+    display: flex;
+    width: 100%;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.35rem 0.8rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    border-radius: var(--radius-full);
+    border: 1px solid var(--border);
+    background: var(--bg-surface);
+    color: var(--text);
+}
+
+.badge-primary {
+    background: rgba(225, 29, 72, 0.15);
+    border-color: rgba(225, 29, 72, 0.3);
+    color: var(--primary);
+}
+
+/* --------------------------------------------------------------------------
+   6. Cards & Grid System
+   -------------------------------------------------------------------------- */
+.grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2rem;
+}
+
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.grid-4 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+}
+
+.card {
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 2rem;
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+}
+
+.card:hover {
+    border-color: var(--border-hover);
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+}
+
+.card-number {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: var(--primary);
+    margin-bottom: 0.75rem;
+    display: block;
+}
+
+.card-title {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 0.6rem;
+}
+
+.card-text {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+/* --------------------------------------------------------------------------
+   7. Car Cards & Collection Components
+   -------------------------------------------------------------------------- */
+.car-card {
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: var(--transition);
+    box-shadow: var(--shadow-sm);
+}
+
+.car-card:hover {
+    border-color: var(--border-hover);
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-md);
+}
+
+.car-card-media {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: var(--bg-surface);
+}
+
+.car-card-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.car-card:hover .car-card-media img {
+    transform: scale(1.06);
+}
+
+.car-card-brand {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    padding: 0.35rem 0.85rem;
+    border-radius: var(--radius-full);
+    background: rgba(10, 13, 20, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #FFFFFF;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    backdrop-filter: blur(8px);
+}
+
+.car-card-price-tag {
+    position: absolute;
+    bottom: 1rem;
+    right: 1rem;
+    padding: 0.35rem 0.85rem;
+    border-radius: var(--radius-sm);
+    background: var(--primary);
+    color: #FFFFFF;
+    font-family: var(--font-heading);
+    font-size: 0.85rem;
+    font-weight: 800;
+}
+
+.car-card-body {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.car-card-type {
+    color: var(--primary);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 0.3rem;
+}
+
+.car-card-title {
+    font-family: var(--font-heading);
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 1rem;
+}
+
+.car-card-specs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.spec-pill {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 0.5rem 0.3rem;
+    text-align: center;
+}
+
+.spec-pill-label {
+    display: block;
+    font-size: 0.68rem;
+    color: var(--text-subtle);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.spec-pill-val {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.car-card-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+    margin-top: auto;
+}
+
+.car-card-links {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px dashed var(--border);
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+.car-card-links a {
+    color: var(--text-muted);
+}
+
+.car-card-links a:hover {
+    color: var(--primary);
+}
+
+/* --------------------------------------------------------------------------
+   8. Comparison Table
+   -------------------------------------------------------------------------- */
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--card);
+    box-shadow: var(--shadow-sm);
+}
+
+.compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    min-width: 650px;
+}
+
+.compare-table th,
+.compare-table td {
+    padding: 1.15rem 1.4rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.compare-table th {
+    background-color: var(--bg-alt);
+    font-family: var(--font-heading);
+    font-size: 0.85rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--text);
+}
+
+.compare-table th.highlight-col {
+    color: var(--primary);
+}
+
+.compare-table td {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+}
+
+.compare-table tr:hover td {
+    background-color: var(--bg-surface);
+}
+
+.compare-table td strong {
+    color: var(--text);
+}
+
+/* --------------------------------------------------------------------------
+   9. FAQ Accordion
+   -------------------------------------------------------------------------- */
+.faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    max-width: 820px;
+    margin-inline: auto;
+}
+
+.faq-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.6rem;
+    transition: var(--transition);
+}
+
+.faq-item[open] {
+    border-color: var(--border-hover);
+    box-shadow: var(--shadow-sm);
+}
+
+.faq-item summary {
+    font-family: var(--font-heading);
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: var(--text);
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    user-select: none;
+}
+
+.faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--bg-surface);
+    color: var(--primary);
+    font-size: 1.1rem;
+    font-weight: 800;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+    flex-shrink: 0;
+}
+
+.faq-item[open] .faq-icon {
+    transform: rotate(45deg);
+    background: rgba(225, 29, 72, 0.15);
+}
+
+.faq-answer {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.7;
+}
+
+/* --------------------------------------------------------------------------
+   10. Form Styles
+   -------------------------------------------------------------------------- */
+.form-card {
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 2.5rem;
+    box-shadow: var(--shadow-md);
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.25rem;
+}
+
+.form-group {
+    margin-bottom: 1.35rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.45rem;
+    font-family: var(--font-heading);
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.form-control {
+    width: 100%;
+    padding: 0.85rem 1.1rem;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--text);
+    font-size: 0.95rem;
+    transition: var(--transition);
+    outline: none;
+}
+
+.form-control:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-glow);
+}
+
+select.form-control {
+    cursor: pointer;
+}
+
+textarea.form-control {
+    resize: vertical;
+    min-height: 110px;
+}
+
+.form-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    margin-bottom: 1.35rem;
+    cursor: pointer;
+}
+
+.form-check input[type="checkbox"],
+.form-check input[type="radio"] {
+    accent-color: var(--primary);
+    width: 18px;
+    height: 18px;
+    margin-top: 3px;
+    cursor: pointer;
+}
+
+.form-check-label {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    line-height: 1.4;
+}
+
+.form-hint {
+    font-size: 0.78rem;
+    color: var(--text-subtle);
+    margin-top: 0.35rem;
+    display: block;
+}
+
+.demo-badge-banner {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.85rem 1.25rem;
+    background: rgba(225, 29, 72, 0.08);
+    border: 1px dashed rgba(225, 29, 72, 0.3);
+    border-radius: var(--radius-sm);
+    margin-bottom: 1.75rem;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.demo-badge-banner strong {
+    color: var(--primary);
+}
+
+/* --------------------------------------------------------------------------
+   11. Auth Pages Layout
+   -------------------------------------------------------------------------- */
+.auth-wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 7rem 1.5rem 4rem;
+    position: relative;
+    isolation: isolate;
+}
+
+.auth-bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.auth-bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: var(--hero-img-opacity);
+    filter: var(--hero-img-filter);
+}
+
+.auth-bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at center, var(--hero-overlay-2) 0%, var(--bg) 100%);
+}
+
+.auth-card {
+    width: min(480px, 100%);
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    padding: 2.8rem;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: var(--shadow-lg);
+}
+
+.auth-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.auth-header h1 {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--text);
+    margin-top: 0.5rem;
+}
+
+.auth-footer-links {
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.auth-footer-links a {
+    color: var(--primary);
+    font-weight: 700;
+}
+
+.auth-footer-links a:hover {
+    text-decoration: underline;
+}
+
+/* --------------------------------------------------------------------------
+   12. Footer
+   -------------------------------------------------------------------------- */
+.footer {
+    background-color: var(--bg-footer);
+    color: #F8FAFC;
+    border-top: 1px solid var(--border);
+    padding: 4.5rem 0 2rem;
+    margin-top: auto;
+    transition: var(--transition);
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1.5fr;
+    gap: 3rem;
+    margin-bottom: 3.5rem;
+}
+
+.footer-brand p {
+    color: #94A3B8;
+    font-size: 0.92rem;
+    margin-top: 1rem;
+    max-width: 320px;
+    line-height: 1.6;
+}
+
+.footer-title {
+    font-family: var(--font-heading);
+    font-size: 0.95rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #FFFFFF;
+    margin-bottom: 1.25rem;
+}
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.footer-links a {
+    color: #94A3B8;
+    font-size: 0.9rem;
+    transition: var(--transition);
+}
+
+.footer-links a:hover {
+    color: var(--primary);
+    transform: translateX(4px);
+}
+
+.footer-contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    color: #94A3B8;
+    font-size: 0.9rem;
+    margin-bottom: 0.75rem;
+    line-height: 1.5;
+}
+
+.footer-contact-item strong {
+    color: #FFFFFF;
+}
+
+.footer-bottom {
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    font-size: 0.85rem;
+    color: #64748B;
+}
+
+.footer-bottom-links {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.footer-bottom-links a:hover {
+    color: #CBD5E1;
+}
+
+/* --------------------------------------------------------------------------
+   13. AutoDrive Account Icon & Dropdown
+   -------------------------------------------------------------------------- */
+
+/* Account icon container */
+#nav-account {
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+/* Circular profile button */
+#account-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: var(--bg-surface);
+    color: var(--text);
+
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+#account-btn:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+    transform: translateY(-1px);
+}
+
+#account-initial {
+    display: grid;
+    width: 100%;
+    height: 100%;
+    place-items: center;
+    overflow: hidden;
+    border-radius: 50%;
+}
+
+.account-avatar-image {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* Dropdown menu */
+#account-dropdown {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+
+    width: 200px;
+    min-width: 200px;
+    padding: 8px;
+
+    background: var(--glass-bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    z-index: 1100;
+}
+
+/* User name */
+#account-name {
+    margin: 0;
+    padding: 10px;
+
+    color: var(--text);
+    font-weight: 700;
+    overflow-wrap: anywhere;
+    border-bottom: 1px solid var(--border);
+}
+
+/* Dropdown links and logout button */
+#account-dropdown a,
+#account-dropdown button {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    margin-top: 4px;
+
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--text-muted);
+
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+#account-dropdown a:hover,
+#account-dropdown button:hover {
+    background: rgba(225, 29, 72, 0.08);
+    color: var(--primary);
+}
+
+/* Keep hidden elements hidden */
+#nav-account[hidden],
+#nav-login[hidden],
+#nav-signup[hidden],
+#account-dropdown[hidden] {
+    display: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   Additions: auth forms, inline messages, details image, small polish
+   -------------------------------------------------------------------------- */
+
+/* Auth page helpers (replace old inline styles) */
+.auth-logo {
+    justify-content: center;
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+}
+
+.auth-subtitle {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.auth-card-wide {
+    width: min(540px, 100%);
+}
+
+.auth-guest-link {
+    text-align: center;
+    margin-top: 1.25rem;
+}
+
+.auth-guest-link a {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    text-decoration: underline;
+}
+
+.auth-guest-link a:hover {
+    color: var(--primary);
+}
+
+.auth-inline-link {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.auth-demo-note {
+    margin-top: 1.25rem;
+    font-size: 0.75rem;
+    line-height: 1.5;
+    text-align: center;
+    color: var(--text-subtle);
+}
+
+/* Inline success / error / info messages (used instead of alert popups) */
+.form-alert {
+    padding: 0.85rem 1.1rem;
+    margin-bottom: 1.4rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
+    border-left-width: 4px;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.form-alert a {
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+.form-alert-error {
+    background: rgba(239, 68, 68, 0.1);
+    border-color: rgba(239, 68, 68, 0.4);
+    color: #F87171;
+}
+
+.form-alert-success {
+    background: rgba(34, 197, 94, 0.1);
+    border-color: rgba(34, 197, 94, 0.4);
+    color: #4ADE80;
+}
+
+.form-alert-info {
+    background: rgba(59, 130, 246, 0.1);
+    border-color: rgba(59, 130, 246, 0.4);
+    color: #60A5FA;
+}
+
+body:has(#theme-toggle:checked) .form-alert-error { color: #B91C1C; }
+body:has(#theme-toggle:checked) .form-alert-success { color: #15803D; }
+body:has(#theme-toggle:checked) .form-alert-info { color: #1D4ED8; }
+
+/* Field-level validation */
+.form-control.is-invalid {
+    border-color: #EF4444;
+}
+
+.field-error {
+    display: block;
+    margin-top: 0.35rem;
+    font-size: 0.78rem;
+    color: #F87171;
+}
+
+body:has(#theme-toggle:checked) .field-error { color: #B91C1C; }
+
+/* Show / hide password button */
+.password-field {
+    position: relative;
+}
+
+.password-field .form-control {
+    padding-right: 4.5rem;
+}
+
+.password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 0.6rem;
+    transform: translateY(-50%);
+    padding: 0.3rem 0.6rem;
+    background: transparent;
+    border: none;
+    border-radius: var(--radius-sm);
+    color: var(--primary);
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.password-toggle:hover {
+    background: var(--primary-glow);
+}
+
+/* Disabled / loading buttons */
+.btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Vehicle details image: keep every photo the same size */
+.details-media {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-md);
+    aspect-ratio: 16 / 10;
+}
+
+.details-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Tab bar scrolls sideways instead of breaking on small screens */
+.tab-nav {
+    overflow-x: auto;
+}
+
+.tab-label {
+    white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+    .auth-card {
+        padding: 2rem 1.25rem;
+    }
+}
+
+/* Terms / remember-me checkbox labels inside forms: normal weight, aligned with the box */
+.form-group label.form-check,
+label.form-check {
+    display: flex;
+    font-family: var(--font-body);
+    font-weight: 400;
+}
